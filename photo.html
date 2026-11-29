@@ -593,7 +593,7 @@
         var figs = Array.prototype.slice.call(document.querySelectorAll('.gallery figure'));
         var items = [];
         function seen(id) { try { return localStorage.getItem('liked:' + id) === '1'; } catch (e) { return false; } }
-        function remember(id) { try { localStorage.setItem('liked:' + id, '1'); } catch (e) {} }
+        function remember(id, on) { try { if (on) localStorage.setItem('liked:' + id, '1'); else localStorage.removeItem('liked:' + id); } catch (e) {} }
         figs.forEach(function (fig) {
           var img = fig.querySelector('img');
           if (!img) return;
@@ -602,20 +602,21 @@
           var btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'like' + (seen(id) ? ' on' : '');
-          btn.setAttribute('aria-label', 'Like this photo');
+          btn.setAttribute('aria-label', 'Like this photo (tap again to undo)');
           btn.innerHTML = '<span class="heart" aria-hidden="true">' + (seen(id) ? '\u2665' : '\u2661') + '</span> <span class="n"></span>';
           fig.appendChild(btn);
           items.push({ id: id, btn: btn });
           btn.addEventListener('click', function () {
-            if (btn.classList.contains('on')) return;
-            btn.classList.add('on');
-            btn.querySelector('.heart').textContent = '\u2665';
+            var on = !btn.classList.contains('on');  // 다시 누르면 취소
+            btn.classList.toggle('on', on);
+            btn.querySelector('.heart').textContent = on ? '\u2665' : '\u2661';
             var n = btn.querySelector('.n');
-            n.textContent = String((parseInt(n.textContent, 10) || 0) + 1);
-            remember(id);
-            fetch(API + '/like', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: id }) })
+            var c = Math.max(0, (parseInt(n.textContent, 10) || 0) + (on ? 1 : -1));
+            n.textContent = c > 0 ? String(c) : '';
+            remember(id, on);
+            fetch(API + '/like', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: id, on: on }) })
               .then(function (r) { return r.json(); })
-              .then(function (d) { if (typeof d.count === 'number') n.textContent = String(d.count); })
+              .then(function (d) { if (typeof d.count === 'number') n.textContent = d.count > 0 ? String(d.count) : ''; })
               .catch(function () {});
           });
         });
