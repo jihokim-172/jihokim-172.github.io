@@ -301,6 +301,7 @@ p { margin: 0 0 14px; }
 .headlines a { color: var(--text); }
 .headlines a:hover { color: var(--accent); }
 .headlines .src { color: var(--muted); font-size: 0.85rem; margin-left: 6px; white-space: nowrap; }
+.headlines .note { display: block; margin: 4px 0 0 112px; color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
 
 /* ---------- footer ---------- */
 footer {
@@ -329,4 +330,5 @@ footer {
   .spec.cmp td { width: 37%; }
   nav { gap: 16px; flex-wrap: wrap; }
   .headlines .tag { min-width: 0; display: inline; }
+  .headlines .note { margin-left: 0; }
 }
