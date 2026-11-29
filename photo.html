@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Photo — Jiho Kim</title>
   <meta name="description" content="Photos by Jiho Kim.">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
   <header class="site-header">
@@ -604,6 +604,7 @@
           btn.className = 'like' + (seen(id) ? ' on' : '');
           btn.setAttribute('aria-label', 'Like this photo (tap again to undo)');
           btn.innerHTML = '<span class="heart" aria-hidden="true">' + (seen(id) ? '\u2665' : '\u2661') + '</span> <span class="n"></span>';
+          btn.setAttribute('data-tip', seen(id) ? 'Liked' : 'Like');
           fig.appendChild(btn);
           items.push({ id: id, btn: btn });
           btn.addEventListener('click', function () {
@@ -614,6 +615,10 @@
             var c = Math.max(0, (parseInt(n.textContent, 10) || 0) + (on ? 1 : -1));
             n.textContent = c > 0 ? String(c) : '';
             remember(id, on);
+            btn.setAttribute('data-tip', on ? 'Liked' : 'Like');
+            btn.classList.add('pop');  // 터치 화면에서도 말풍선이 잠깐 보이게
+            clearTimeout(btn._t);
+            btn._t = setTimeout(function () { btn.classList.remove('pop'); }, 1200);
             fetch(API + '/like', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: id, on: on }) })
               .then(function (r) { return r.json(); })
               .then(function (d) { if (typeof d.count === 'number') n.textContent = d.count > 0 ? String(d.count) : ''; })
