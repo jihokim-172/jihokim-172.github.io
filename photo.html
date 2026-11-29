@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Photo — Jiho Kim</title>
   <meta name="description" content="Photos by Jiho Kim.">
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
   <header class="site-header">
@@ -603,8 +603,8 @@
           btn.type = 'button';
           btn.className = 'like' + (seen(id) ? ' on' : '');
           btn.setAttribute('aria-label', 'Like this photo (tap again to undo)');
-          btn.innerHTML = '<span class="heart" aria-hidden="true">' + (seen(id) ? '\u2665' : '\u2661') + '</span> <span class="n"></span>';
-          btn.setAttribute('data-tip', seen(id) ? 'Liked' : 'Like');
+          btn.innerHTML = '<span class="heart" aria-hidden="true">' + (seen(id) ? '\u2665' : '\u2661') + '</span><span class="lbl">Like</span><span class="n"></span>';
+          btn.setAttribute('data-tip', seen(id) ? 'Tap again to undo' : 'Tap to like');
           fig.appendChild(btn);
           items.push({ id: id, btn: btn });
           btn.addEventListener('click', function () {
@@ -615,7 +615,7 @@
             var c = Math.max(0, (parseInt(n.textContent, 10) || 0) + (on ? 1 : -1));
             n.textContent = c > 0 ? String(c) : '';
             remember(id, on);
-            btn.setAttribute('data-tip', on ? 'Liked' : 'Like');
+            btn.setAttribute('data-tip', on ? 'Tap again to undo' : 'Tap to like');
             btn.classList.add('pop');  // 터치 화면에서도 말풍선이 잠깐 보이게
             clearTimeout(btn._t);
             btn._t = setTimeout(function () { btn.classList.remove('pop'); }, 1200);

@@ -208,10 +208,16 @@ p { margin: 0 0 14px; }
   border: 1px solid var(--line);
 }
 .gallery figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
-.gallery .like { background: none; border: 0; padding: 2px 0; margin-top: 2px; color: var(--muted); font: inherit; font-size: 0.85rem; cursor: pointer; }
-.gallery .like .heart { font-size: 1rem; }
-.gallery .like.on .heart { color: #e0245e; }
-.gallery .like:hover .heart { color: #e0245e; }
+.gallery .like {
+  display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; padding: 4px 11px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  color: var(--muted); font: inherit; font-size: 0.82rem; line-height: 1.2; cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+.gallery .like .heart { font-size: 0.95rem; }
+.gallery .like .n:empty { display: none; }
+.gallery .like:hover { border-color: #e0245e; color: #e0245e; }
+.gallery .like.on { border-color: #e0245e; background: rgba(224, 36, 94, 0.08); color: #e0245e; }
 .gallery .like { position: relative; }
 .gallery .like::after {
   content: attr(data-tip); position: absolute; left: calc(100% + 9px); top: 50%;
