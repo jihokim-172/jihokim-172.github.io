@@ -11,7 +11,12 @@
     "topic": "Storage",
     "title": "Kioxia announces GP2 SSD for GPU memory expansion, with over 18 million random-read IOPS",
     "url": "https://www.kioxia.com/en-jp/business/news/2026/20261126-2.html",
-    "source": "Kioxia"
+    "source": "Kioxia",
+    "note": [
+      "PCIe 6.0 / NVMe 2.3; XL-FLASH gen 3; E1.S 9.5mm and E3.S under consideration",
+      "Over 18M random-read IOPS (512B), up to 28 GB/s sequential read (expected), up to 50 DWPD",
+      "Direct liquid cooling support; evaluation samples for select customers by end of 2027"
+    ]
   },
   {
     "date": "2026-11-24",
