@@ -214,19 +214,19 @@ p { margin: 0 0 14px; }
 .gallery .like:hover .heart { color: #e0245e; }
 .gallery .like { position: relative; }
 .gallery .like::after {
-  content: attr(data-tip); position: absolute; left: -4px; bottom: calc(100% + 8px);
+  content: attr(data-tip); position: absolute; left: calc(100% + 9px); top: 50%;
   background: var(--text); color: var(--bg, #fff); font-size: 0.75rem; line-height: 1; white-space: nowrap;
-  padding: 5px 8px; border-radius: 6px; opacity: 0; transform: translateY(4px); pointer-events: none;
+  padding: 5px 8px; border-radius: 6px; opacity: 0; transform: translate(-4px, -50%); pointer-events: none;
   transition: opacity .15s ease, transform .15s ease;
 }
 .gallery .like::before {
-  content: ""; position: absolute; left: 6px; bottom: calc(100% + 3px);
-  border: 5px solid transparent; border-top-color: var(--text); border-bottom: 0;
-  opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity .15s ease, transform .15s ease;
+  content: ""; position: absolute; left: calc(100% + 4px); top: 50%;
+  border: 5px solid transparent; border-right-color: var(--text); border-left: 0;
+  opacity: 0; transform: translate(-4px, -50%); pointer-events: none; transition: opacity .15s ease, transform .15s ease;
 }
 .gallery .like:hover::after, .gallery .like:hover::before,
 .gallery .like:focus-visible::after, .gallery .like:focus-visible::before,
-.gallery .like.pop::after, .gallery .like.pop::before { opacity: 1; transform: translateY(0); }
+.gallery .like.pop::after, .gallery .like.pop::before { opacity: 1; transform: translate(0, -50%); }
 .empty {
   border: 1px dashed var(--line);
   border-radius: 10px;
