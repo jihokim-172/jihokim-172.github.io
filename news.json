@@ -31,5 +31,28 @@
     "title": "SC26 panel debates whether AI supercomputing is an evolution or a revolution",
     "url": "https://www.hpcwire.com/aiwire/2026/11/24/sc26-panel-debates-ai-supercomputing-evolution-or-revolution/",
     "source": "HPCwire"
+  },
+  {
+    "date": "2026-11-30",
+    "topic": "Conference",
+    "title": "ISSCC 2027 draft program lists Samsung's 500+-layer 1.5 Tb TLC NAND die alongside SK hynix's 375-layer 1 Tb TLC NAND in the flash session",
+    "url": "https://hwbusters.com/news/samsungs-500-layer-nand-packs-1-5tb-into-one-die-and-it-heads-to-isscc-in-february/",
+    "source": "Hardware Busters",
+    "note": [
+      "Samsung: 500+ layers, 1.5 Tb TLC, 42 Gb/mm², 6.8 Gb/s per pin",
+      "SK hynix: 375 layers, 1 Tb TLC, 4.8 Gb/s",
+      "Conference: Feb 14-18, 2027, San Francisco"
+    ]
+  },
+  {
+    "date": "2026-11-29",
+    "topic": "Memory",
+    "title": "ISSCC 2027 draft program lists CXMT's 32 Gb vertical-gate DDR5 and SK hynix's 16 Gb vertical-gate DDR5 built with wafer bonding",
+    "url": "https://mlq.ai/news/sk-hynix-and-cxmt-bring-rival-vertical-gate-ddr5-chips-to-isscc-2027/",
+    "source": "MLQ.ai",
+    "note": [
+      "CXMT: 32 Gb DDR5, vertical-surrounding-gate cell, wafer-on-wafer hybrid bonding, 9.2 Gb/s per pin",
+      "SK hynix: 16 Gb DDR5, vertical-gate cell, peripheral-on-cell with wafer-to-wafer fusion bonding and deep silicon vias"
+    ]
   }
 ]
