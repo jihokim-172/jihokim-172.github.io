@@ -54,5 +54,40 @@
       "CXMT: 32 Gb DDR5, vertical-surrounding-gate cell, wafer-on-wafer hybrid bonding, 9.2 Gb/s per pin",
       "SK hynix: 16 Gb DDR5, vertical-gate cell, peripheral-on-cell with wafer-to-wafer fusion bonding and deep silicon vias"
     ]
+  },
+  {
+    "date": "2026-12-01",
+    "topic": "Processor",
+    "title": "NVIDIA and AWS make Vera Rubin NVL72-based EC2 P7 UltraServers and P7-Rubin instances generally available",
+    "url": "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/",
+    "source": "NVIDIA Blog",
+    "note": [
+      "P7-VeraRubin UltraServers: 2.3x GPU compute vs P6e-GB300 UltraServers",
+      "P7-Rubin instances: 2.6x GPU compute vs P6-B300 instances, support models up to about 1T parameters"
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "topic": "Processor",
+    "title": "Cerebras and NVIDIA collaborate on disaggregated inference, pairing NVIDIA GPUs for prefill with Cerebras WSE systems for decode",
+    "url": "https://www.servethehome.com/cerebras-and-nvidia-collaborate-on-disaggregated-inference-systems-for-low-latency-ai/",
+    "source": "ServeTheHome",
+    "note": [
+      "2026: GB300 NVL72 racks with Cerebras CS-3",
+      "2027: Vera Rubin NVL72 racks with CS-4 and CS-5",
+      "NVIDIA Dynamo orchestrates workloads; Cerebras KVPortal handles KV cache transfers"
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "topic": "Supercomputer",
+    "title": "NVIDIA unveils DSX POD, seven pre-cabled liquid-cooled Vera Rubin racks, at GTC Washington, D.C.",
+    "url": "https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/",
+    "source": "NVIDIA Blog",
+    "note": [
+      "Seven liquid-cooled Vera Rubin racks, fully cabled and factory tested",
+      "Delivery to running in as little as 14 days vs about six months for a traditional build",
+      "Foxconn Houston, Texas campus to build the containers first"
+    ]
   }
 ]
