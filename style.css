@@ -323,13 +323,13 @@ p { margin: 0 0 14px; }
 .news-day h2 { font-size: 1.05rem; text-transform: none; letter-spacing: 0; color: var(--text); font-weight: 700; margin: 32px 0 10px; }
 .news-day:first-of-type h2 { margin-top: 28px; }
 .headlines { list-style: none; margin: 0; padding: 0; }
-.headlines li { padding: 7px 0; border-bottom: 1px solid var(--line); line-height: 1.5; }
+.headlines li { position: relative; padding: 7px 0 7px 112px; border-bottom: 1px solid var(--line); line-height: 1.5; }
 .headlines li:last-child { border-bottom: 0; }
-.headlines .tag { display: inline-block; min-width: 104px; text-align: center; margin-right: 8px; }
+.headlines .tag { position: absolute; left: 0; top: 8px; min-width: 104px; text-align: center; line-height: 1.5; }
 .headlines a { color: var(--text); }
 .headlines a:hover { color: var(--accent); }
 .headlines .src { color: var(--muted); font-size: 0.85rem; margin-left: 6px; white-space: nowrap; }
-.headlines .note { display: block; margin: 4px 0 0 112px; color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
+.headlines .note { display: block; margin: 4px 0 0 0; color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
 
 /* ---------- footer ---------- */
 footer {
@@ -357,6 +357,6 @@ footer {
   .spec.cmp th { width: 26%; }
   .spec.cmp td { width: 37%; }
   nav { gap: 16px; flex-wrap: wrap; }
-  .headlines .tag { min-width: 0; display: inline; }
-  .headlines .note { margin-left: 0; }
+  .headlines li { padding-left: 0; }
+  .headlines .tag { position: static; min-width: 0; display: inline; margin-right: 6px; }
 }
