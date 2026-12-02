@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Photo — Jiho Kim</title>
   <meta name="description" content="Photos by Jiho Kim.">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
   <header class="site-header">
@@ -44,6 +44,35 @@
 
     <section id="y2026" class="year">
     <h2>2026</h2>
+    <div class="quarter">
+    <h3>Q3</h3>
+    <div class="gallery">
+      <figure data-kind="moment">
+        <a href="photos/2026/2026-02.jpg" target="_blank" rel="noopener"><img src="photos/2026/2026-02.jpg" alt="New-hire training center" loading="lazy"></a>
+        <figcaption>New-hire training center</figcaption>
+      </figure>
+      <figure data-kind="food">
+        <a href="photos/2026/2026-03.jpg" target="_blank" rel="noopener"><img src="photos/2026/2026-03.jpg" alt="Lunch boxes at orientation" loading="lazy"></a>
+        <figcaption>Lunch boxes at orientation</figcaption>
+      </figure>
+      <figure data-kind="moment">
+        <a href="photos/2026/2026-04.jpg" target="_blank" rel="noopener"><img src="photos/2026/2026-04.jpg" alt="Welcome kit" loading="lazy"></a>
+        <figcaption>Welcome kit</figcaption>
+      </figure>
+      <figure data-kind="food">
+        <a href="photos/2026/2026-05.jpg" target="_blank" rel="noopener"><img src="photos/2026/2026-05.jpg" alt="Korean BBQ with my cohort" loading="lazy"></a>
+        <figcaption>Korean BBQ with my cohort</figcaption>
+      </figure>
+      <figure data-kind="moment">
+        <a href="photos/2026/2026-06.jpg" target="_blank" rel="noopener"><img src="photos/2026/2026-06.jpg" alt="My room during training" loading="lazy"></a>
+        <figcaption>My room during training</figcaption>
+      </figure>
+      <figure data-kind="moment">
+        <a href="photos/2026/2026-07.jpg" target="_blank" rel="noopener"><img src="photos/2026/2026-07.jpg" alt="Hanagae Beach at dusk" loading="lazy"></a>
+        <figcaption>Hanagae Beach at dusk</figcaption>
+      </figure>
+    </div>
+    </div>
     <div class="gallery">
       <figure data-kind="moment">
         <a href="photos/2026/2026-01.jpg" target="_blank" rel="noopener"><img src="photos/2026/2026-01.jpg" alt="Dobby is free" loading="lazy"></a>
@@ -535,6 +564,9 @@
               if (on) shown++;
             });
             sec.hidden = shown === 0;
+            sec.querySelectorAll('.quarter').forEach(function (q) {
+              q.hidden = !q.querySelector('figure:not([hidden])');
+            });
           });
         }
         kinds.forEach(function (b) { b.addEventListener('click', function () { render(b.dataset.kind); }); });
