@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Computer Architecture — Jiho Kim’s Research Lab</title>
   <meta name="description" content="Notes, analyses, and materials on computer architecture by Jiho Kim.">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
   <header class="site-header">
@@ -34,31 +34,26 @@
       <button type="button" class="chip" data-filter="supercomputer" aria-pressed="false">Supercomputer</button>
     </div>
     <div class="filters sub" data-parent="conferences" role="group" aria-label="Filter Conferences posts" hidden>
-      <button type="button" class="chip" data-sub="all" aria-pressed="true">All</button>
       <button type="button" class="chip" data-sub="isca" aria-pressed="false">ISCA</button>
       <button type="button" class="chip" data-sub="micro" aria-pressed="false">MICRO</button>
       <button type="button" class="chip" data-sub="hpca" aria-pressed="false">HPCA</button>
     </div>
     <div class="filters sub" data-parent="memory" role="group" aria-label="Filter Memory posts" hidden>
-      <button type="button" class="chip" data-sub="all" aria-pressed="true">All</button>
       <button type="button" class="chip" data-sub="ddr" aria-pressed="false">DDR</button>
       <button type="button" class="chip" data-sub="gddr" aria-pressed="false">GDDR</button>
       <button type="button" class="chip" data-sub="lpddr" aria-pressed="false">LPDDR</button>
       <button type="button" class="chip" data-sub="hbm" aria-pressed="false">HBM</button>
     </div>
     <div class="filters sub" data-parent="storage" role="group" aria-label="Filter Storage posts" hidden>
-      <button type="button" class="chip" data-sub="all" aria-pressed="true">All</button>
       <button type="button" class="chip" data-sub="ssd" aria-pressed="false">SSD</button>
       <button type="button" class="chip" data-sub="controller" aria-pressed="false">Controller</button>
       <button type="button" class="chip" data-sub="nand" aria-pressed="false">NAND Flash</button>
     </div>
     <div class="filters sub" data-parent="interconnect" role="group" aria-label="Filter Interconnect posts" hidden>
-      <button type="button" class="chip" data-sub="all" aria-pressed="true">All</button>
       <button type="button" class="chip" data-sub="background" aria-pressed="false">Background</button>
       <button type="button" class="chip" data-sub="real-system" aria-pressed="false">Real system</button>
     </div>
     <div class="filters sub" data-parent="supercomputer" role="group" aria-label="Filter Supercomputer posts" hidden>
-      <button type="button" class="chip" data-sub="all" aria-pressed="true">All</button>
       <button type="button" class="chip" data-sub="top500" aria-pressed="false">TOP500</button>
       <button type="button" class="chip" data-sub="korea" aria-pressed="false">Korea</button>
     </div>
@@ -669,8 +664,7 @@
           press(chips, chip);
           subs.forEach(function (g) {
             g.hidden = g.dataset.parent !== topic;
-            var sc = g.querySelectorAll('.chip');
-            press(sc, sc[0]);
+            press(g.querySelectorAll('.chip'), null);
           });
           apply();
         });
@@ -678,7 +672,11 @@
       subs.forEach(function (g) {
         var sc = g.querySelectorAll('.chip');
         sc.forEach(function (chip) {
-          chip.addEventListener('click', function () { sub = chip.dataset.sub; press(sc, chip); apply(); });
+          chip.addEventListener('click', function () {
+            var off = chip.getAttribute('aria-pressed') === 'true';
+            sub = off ? 'all' : chip.dataset.sub;
+            press(sc, off ? null : chip); apply();
+          });
         });
       });
     })();

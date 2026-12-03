@@ -286,9 +286,11 @@ p { margin: 0 0 14px; }
 .panels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-.filters.sub { margin-top: 10px; padding-left: 14px; border-left: 2px solid var(--line); }
+.filters.sub { margin-top: 10px; padding-left: 4px; gap: 4px 16px; }
 .filters.sub[hidden] { display: none; }
-.filters.sub .chip { font-size: 0.82rem; }
+.filters.sub .chip { font-size: 0.82rem; padding: 0; border: 0; border-radius: 0; background: none; }
+.filters.sub .chip:hover { text-decoration: underline; }
+.filters.sub .chip[aria-pressed="true"] { color: var(--accent); background: none; font-weight: 600; text-decoration: underline; }
 .chip {
   font: inherit; font-size: 0.9rem; color: var(--muted); cursor: pointer;
   padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
