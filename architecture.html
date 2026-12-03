@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Computer Architecture — Jiho Kim’s Space</title>
   <meta name="description" content="Notes, analyses, and materials on computer architecture by Jiho Kim.">
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
   <header class="site-header">
@@ -67,6 +67,215 @@
       하위 구분: Memory 글에는 data-sub="ddr|gddr|lpddr|hbm", Interconnect 글에는 data-sub="background" 또는 data-sub="real-system" 을 함께 적는다.
       다른 주제에 하위 구분을 만들려면 filters sub 블록을 복사해 data-parent 를 그 주제로 바꾼다.
     -->
+    <article class="post" data-tags="storage" data-sub="ssd" data-date="2026-12-03" id="networked-ssd-review">
+      <header>
+        <h2 class="post-title">Reviewing Networked SSD: learning from the limitations</h2>
+        <p class="post-meta">Dec. 3, 2026 · <span class="tag">Storage</span></p>
+      </header>
+
+      <p><a href="https://doi.org/10.1109/MICRO56248.2022.00038" target="_blank" rel="noopener">Networked SSD</a> (MICRO 2022) argued that the flash channel was becoming the bottleneck of an SSD and proposed sending packets over it. Four years of chip data are now available to check the argument against.</p>
+
+      <h3>What the paper proposed</h3>
+      <table class="spec">
+        <tbody>
+          <tr><th>Packetized SSD (pSSD)</th><td>Commands, addresses, and data travel as packets on the DQ lines. The dedicated control pins are reused for data, which the paper counts as about 2× the channel bandwidth.</td></tr>
+          <tr><th>Omnibus topology (pnSSD)</th><td>The widened channel is split into a horizontal and a vertical bus, so flash chips in a column connect directly. Each controller drives one of each.</td></tr>
+          <tr><th>Spatial garbage collection</th><td>Half of the chips serve I/O while the other half copies valid pages chip to chip over the vertical buses.</td></tr>
+          <tr><th>Reported result</th><td>82% better I/O latency without GC, 9.71× with GC running, and up to 18.7× lower tail latency.</td></tr>
+          <tr><th>Evaluation setup</th><td>Trace-driven simulation; 8 channels × 8 ways; ultra-low-latency flash (read 3 µs, write 50 µs, 16 KB page); 1,000 MT/s bus.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Limitations</h3>
+      <ul class="takeaways">
+        <li><b>The motivation was drawn on the write side.</b> Figure 1 compared write throughput per chip with bus bandwidth. Since 2021 the bus has grown 2.8× and TLC write throughput 1.6×, so that gap has narrowed. The pressure is on reads, where one die already delivers 1.6–1.8 GB/s into a 2.0–2.4 GB/s channel. See the <a href="#nand-flash">NAND Flash sheet</a>.</li>
+        <li><b>The 2× assumes control pins can carry data at DQ speed.</b> The design widens DQ from 8 to 16 lines by reusing CLE, ALE, RE, WE, and WP. The paper does not evaluate strobes, termination, or signal integrity for the added lines, and today’s DQ runs at 3.2–5.6 Gb/s with equalization.</li>
+        <li><b>The evaluation uses the flash most sensitive to the bus.</b> With a 3 µs read and a 50 µs write, the channel dominates. Mainstream TLC and QLC have read latencies of tens of microseconds, and the paper does not show how much of the gain remains there.</li>
+        <li><b>Every NAND die has to change.</b> pnSSD adds an on-die controller, a data plane, and two extra 16 KB page buffers, which the paper estimates at about 20% more area for that logic and expects to hide under the cell array. It also needs new commands that all vendors would have to standardize.</li>
+        <li><b>Chip-to-chip copies skip the controller’s ECC.</b> The paper names hierarchical ECC as one potential solution and does not evaluate it. For TLC and QLC, copying without full LDPC correction lets errors accumulate.</li>
+        <li><b>Spatial GC still collides with reads.</b> A read whose page sits in the GC group waits, as the paper notes. Each GC round also doubles the page copies per die, because only half of the chips take part.</li>
+      </ul>
+
+      <h3>What to carry forward</h3>
+      <ul class="takeaways">
+        <li><b>The problem was real, and industry fixed it another way.</b> Commands were stealing time from data on a shared DQ bus. JEDEC’s Separate Command Address protocol moves them to their own pins, and the 2025 Samsung and 2026 Kioxia/Sandisk chips support it. It adds pins and leaves the die’s data path alone, a smaller change to adopt.</li>
+        <li><b>Motivate from reads and from bus utilization.</b> Bandwidth per chip against bandwidth per channel says more on the read side, and so does the share of bus time spent on data instead of commands.</li>
+        <li><b>Chip-to-chip data movement is still the paper’s own idea.</b> SCA does not provide it. Taking it further needs an ECC story and a path through the standard.</li>
+        <li><b>Evaluate on the flash that ships.</b> A result on TLC and QLC parameters, next to the ULL result, would show where a channel proposal pays off.</li>
+      </ul>
+
+      <p class="source">Source: <a href="https://doi.org/10.1109/MICRO56248.2022.00038" target="_blank" rel="noopener">Kim et al., “Networked SSD: Flash Memory Interconnection Network for High-Bandwidth SSD,” MICRO 2022</a>. SCA: ISSCC 2025 30.1 (Samsung) and the ISSCC 2026 Kioxia/Sandisk 2 Tb QLC paper.</p>
+    </article>
+
+    <article class="post" data-tags="storage" data-sub="nand" data-date="2026-12-03" id="nand-flash">
+      <header>
+        <h2 class="post-title">NAND Flash</h2>
+        <p class="post-meta">Last updated Dec. 3, 2026 · <span class="tag">Storage</span></p>
+      </header>
+
+      <h3>Write throughput vs. interface bandwidth, 2008–2026</h3>
+      <div class="panels duo">
+<div class="panel">
+<svg class="chart" viewBox="0 0 330 228" role="img" aria-label="Write throughput per NAND chip by ISSCC year, log scale. TLC rises from 7 MB/s in 2011 to 184 in 2021 and 300 in 2024. QLC rises from 12 in 2018 to 85 in 2026.">
+<text class="ptitle" x="8" y="14">Write throughput per chip (MB/s)</text>
+<line class="grid" x1="44" y1="196.0" x2="318" y2="196.0"/>
+<text x="39" y="200.0" text-anchor="end">1</text>
+<line class="grid" x1="44" y1="138.7" x2="318" y2="138.7"/>
+<text x="39" y="142.7" text-anchor="end">10</text>
+<line class="grid" x1="44" y1="81.3" x2="318" y2="81.3"/>
+<text x="39" y="85.3" text-anchor="end">100</text>
+<line class="grid" x1="44" y1="24.0" x2="318" y2="24.0"/>
+<text x="39" y="28.0" text-anchor="end">1,000</text>
+<text x="44.0" y="212" text-anchor="middle">2007</text>
+<text x="112.5" y="212" text-anchor="middle">2012</text>
+<text x="181.0" y="212" text-anchor="middle">2017</text>
+<text x="249.5" y="212" text-anchor="middle">2022</text>
+<text x="318.0" y="212" text-anchor="middle">2027</text>
+<line class="mark" x1="242.7" y1="24" x2="242.7" y2="196"/>
+<text x="238.7" y="33" text-anchor="end">in the paper</text>
+<text x="246.7" y="33">added</text>
+<rect class="m mlc" x="54.7" y="169.2" width="6" height="6"><title>2008 MLC: 2.6 MB/s</title></rect>
+<rect class="m mlc" x="54.7" y="105.2" width="6" height="6"><title>2008 MLC: 34 MB/s</title></rect>
+<path class="m slc" d="M57.7 77.3 l3.6 6.4 h-7.2 z"><title>2008 SLC: 100 MB/s</title></path>
+<rect class="m mlc" x="68.4" y="138.3" width="6" height="6"><title>2009 MLC: 9 MB/s</title></rect>
+<path class="m qlc" d="M68.4 150.1 l6 6 m0 -6 l-6 6"><title>2009 QLC: 5.6 MB/s</title></path>
+<rect class="m mlc" x="82.1" y="129.9" width="6" height="6"><title>2010 MLC: 12.6 MB/s</title></rect>
+<rect class="m mlc" x="82.1" y="129.1" width="6" height="6"><title>2010 MLC: 13 MB/s</title></rect>
+<rect class="m mlc" x="82.1" y="129.1" width="6" height="6"><title>2010 MLC: 13 MB/s</title></rect>
+<rect class="m mlc" x="95.8" y="127.3" width="6" height="6"><title>2011 MLC: 14 MB/s</title></rect>
+<circle class="m tlc" cx="98.8" cy="147.5" r="3.4"><title>2011 TLC: 7 MB/s</title></circle>
+<rect class="m mlc" x="109.5" y="125.6" width="6" height="6"><title>2012 MLC: 15 MB/s</title></rect>
+<rect class="m mlc" x="109.5" y="112.9" width="6" height="6"><title>2012 MLC: 25 MB/s</title></rect>
+<circle class="m tlc" cx="112.5" cy="124.0" r="3.4"><title>2012 TLC: 18 MB/s</title></circle>
+<circle class="m tlc" cx="126.2" cy="161.5" r="3.4"><title>2013 TLC: 4 MB/s</title></circle>
+<rect class="m mlc" x="136.9" y="112.9" width="6" height="6"><title>2014 MLC: 25 MB/s</title></rect>
+<rect class="m mlc" x="136.9" y="110.3" width="6" height="6"><title>2014 MLC: 27.7 MB/s</title></rect>
+<rect class="m mlc" x="136.9" y="95.6" width="6" height="6"><title>2014 MLC: 50 MB/s</title></rect>
+<rect class="m mlc" x="150.6" y="108.3" width="6" height="6"><title>2015 MLC: 30 MB/s</title></rect>
+<circle class="m tlc" cx="153.6" cy="117.5" r="3.4"><title>2015 TLC: 23.4 MB/s</title></circle>
+<rect class="m mlc" x="164.3" y="95.6" width="6" height="6"><title>2016 MLC: 50 MB/s</title></rect>
+<circle class="m tlc" cx="167.3" cy="101.8" r="3.4"><title>2016 TLC: 44 MB/s</title></circle>
+<circle class="m tlc" cx="167.3" cy="98.4" r="3.4"><title>2016 TLC: 50.4 MB/s</title></circle>
+<circle class="m tlc" cx="181.0" cy="100.7" r="3.4"><title>2017 TLC: 46 MB/s</title></circle>
+<circle class="m tlc" cx="181.0" cy="100.2" r="3.4"><title>2017 TLC: 46.8 MB/s</title></circle>
+<path class="m qlc" d="M191.7 131.1 l6 6 m0 -6 l-6 6"><title>2018 QLC: 12 MB/s</title></path>
+<path class="m slc" d="M194.7 65.0 l3.6 6.4 h-7.2 z"><title>2018 SLC: 163.8 MB/s</title></path>
+<circle class="m tlc" cx="194.7" cy="95.3" r="3.4"><title>2018 TLC: 57 MB/s</title></circle>
+<path class="m qlc" d="M205.4 137.5 l6 6 m0 -6 l-6 6"><title>2019 QLC: 9.3 MB/s</title></path>
+<circle class="m tlc" cx="208.4" cy="86.3" r="3.4"><title>2019 TLC: 82 MB/s</title></circle>
+<circle class="m tlc" cx="208.4" cy="74.4" r="3.4"><title>2019 TLC: 132 MB/s</title></circle>
+<path class="m qlc" d="M219.1 121.0 l6 6 m0 -6 l-6 6"><title>2020 QLC: 18 MB/s</title></path>
+<path class="m qlc" d="M219.1 108.3 l6 6 m0 -6 l-6 6"><title>2020 QLC: 30 MB/s</title></path>
+<path class="m slc" d="M222.1 23.4 l3.6 6.4 h-7.2 z"><title>2020 SLC: 873.8 MB/s</title></path>
+<path class="m qlc" d="M232.8 101.1 l6 6 m0 -6 l-6 6"><title>2021 QLC: 40 MB/s</title></path>
+<circle class="m tlc" cx="235.8" cy="68.4" r="3.4"><title>2021 TLC: 168 MB/s</title></circle>
+<circle class="m tlc" cx="235.8" cy="66.2" r="3.4"><title>2021 TLC: 184 MB/s</title></circle>
+<path class="m qlc" d="M246.5 101.1 l6 6 m0 -6 l-6 6"><title>2022 QLC: 40 MB/s</title></path>
+<path class="m qlc" d="M246.5 91.1 l6 6 m0 -6 l-6 6"><title>2022 QLC: 60 MB/s</title></path>
+<circle class="m tlc" cx="249.5" cy="69.0" r="3.4"><title>2022 TLC: 164 MB/s</title></circle>
+<circle class="m tlc" cx="263.2" cy="64.8" r="3.4"><title>2023 TLC: 194 MB/s</title></circle>
+<path class="m qlc" d="M273.9 100.5 l6 6 m0 -6 l-6 6"><title>2024 QLC: 41 MB/s</title></path>
+<circle class="m tlc" cx="276.9" cy="54.0" r="3.4"><title>2024 TLC: 300 MB/s</title></circle>
+<path class="m qlc" d="M287.6 85.5 l6 6 m0 -6 l-6 6"><title>2025 QLC: 75 MB/s</title></path>
+<path class="m qlc" d="M301.3 82.4 l6 6 m0 -6 l-6 6"><title>2026 QLC: 85 MB/s</title></path>
+</svg>
+</div>
+<div class="panel">
+<svg class="chart" viewBox="0 0 330 228" role="img" aria-label="NAND interface bandwidth per 8-bit channel by ISSCC year, log scale. It rises from 100 MB/s in 2008 to 2,000 in 2021 and 5,600 in 2025.">
+<text class="ptitle" x="8" y="14">Interface bandwidth per channel (MB/s)</text>
+<line class="grid" x1="44" y1="196.0" x2="318" y2="196.0"/>
+<text x="39" y="200.0" text-anchor="end">100</text>
+<line class="grid" x1="44" y1="110.0" x2="318" y2="110.0"/>
+<text x="39" y="114.0" text-anchor="end">1,000</text>
+<line class="grid" x1="44" y1="24.0" x2="318" y2="24.0"/>
+<text x="39" y="28.0" text-anchor="end">10,000</text>
+<text x="44.0" y="212" text-anchor="middle">2007</text>
+<text x="112.5" y="212" text-anchor="middle">2012</text>
+<text x="181.0" y="212" text-anchor="middle">2017</text>
+<text x="249.5" y="212" text-anchor="middle">2022</text>
+<text x="318.0" y="212" text-anchor="middle">2027</text>
+<line class="mark" x1="242.7" y1="24" x2="242.7" y2="196"/>
+<text x="238.7" y="33" text-anchor="end">in the paper</text>
+<text x="246.7" y="33">added</text>
+<path class="m slc" d="M57.7 192.0 l3.6 6.4 h-7.2 z"><title>2008 SLC: 100 MB/s</title></path>
+<rect class="m mlc" x="82.1" y="167.1" width="6" height="6"><title>2010 MLC: 200 MB/s</title></rect>
+<rect class="m mlc" x="95.8" y="156.5" width="6" height="6"><title>2011 MLC: 266 MB/s</title></rect>
+<circle class="m tlc" cx="98.8" cy="170.1" r="3.4"><title>2011 TLC: 200 MB/s</title></circle>
+<rect class="m mlc" x="109.5" y="141.2" width="6" height="6"><title>2012 MLC: 400 MB/s</title></rect>
+<rect class="m mlc" x="109.5" y="130.5" width="6" height="6"><title>2012 MLC: 533 MB/s</title></rect>
+<circle class="m tlc" cx="126.2" cy="151.1" r="3.4"><title>2013 TLC: 333 MB/s</title></circle>
+<rect class="m mlc" x="136.9" y="141.2" width="6" height="6"><title>2014 MLC: 400 MB/s</title></rect>
+<rect class="m mlc" x="136.9" y="130.5" width="6" height="6"><title>2014 MLC: 533 MB/s</title></rect>
+<rect class="m mlc" x="150.6" y="130.5" width="6" height="6"><title>2015 MLC: 533 MB/s</title></rect>
+<circle class="m tlc" cx="153.6" cy="110.0" r="3.4"><title>2015 TLC: 1,000 MB/s</title></circle>
+<rect class="m mlc" x="164.3" y="115.3" width="6" height="6"><title>2016 MLC: 800 MB/s</title></rect>
+<circle class="m tlc" cx="167.3" cy="118.3" r="3.4"><title>2016 TLC: 800 MB/s</title></circle>
+<circle class="m tlc" cx="181.0" cy="133.5" r="3.4"><title>2017 TLC: 533 MB/s</title></circle>
+<path class="m slc" d="M194.7 121.1 l3.6 6.4 h-7.2 z"><title>2018 SLC: 667 MB/s</title></path>
+<path class="m qlc" d="M205.4 115.3 l6 6 m0 -6 l-6 6"><title>2019 QLC: 800 MB/s</title></path>
+<circle class="m tlc" cx="208.4" cy="110.0" r="3.4"><title>2019 TLC: 1,000 MB/s</title></circle>
+<path class="m qlc" d="M219.1 115.3 l6 6 m0 -6 l-6 6"><title>2020 QLC: 800 MB/s</title></path>
+<path class="m qlc" d="M219.1 100.2 l6 6 m0 -6 l-6 6"><title>2020 QLC: 1,200 MB/s</title></path>
+<path class="m slc" d="M222.1 114.3 l3.6 6.4 h-7.2 z"><title>2020 SLC: 800 MB/s</title></path>
+<path class="m qlc" d="M232.8 100.2 l6 6 m0 -6 l-6 6"><title>2021 QLC: 1,200 MB/s</title></path>
+<circle class="m tlc" cx="235.8" cy="92.4" r="3.4"><title>2021 TLC: 1,600 MB/s</title></circle>
+<circle class="m tlc" cx="235.8" cy="84.1" r="3.4"><title>2021 TLC: 2,000 MB/s</title></circle>
+<path class="m qlc" d="M246.5 89.4 l6 6 m0 -6 l-6 6"><title>2022 QLC: 1,600 MB/s</title></path>
+<path class="m qlc" d="M246.5 74.3 l6 6 m0 -6 l-6 6"><title>2022 QLC: 2,400 MB/s</title></path>
+<circle class="m tlc" cx="249.5" cy="77.3" r="3.4"><title>2022 TLC: 2,400 MB/s</title></circle>
+<path class="m qlc" d="M273.9 63.6 l6 6 m0 -6 l-6 6"><title>2024 QLC: 3,200 MB/s</title></path>
+<circle class="m tlc" cx="276.9" cy="62.2" r="3.4"><title>2024 TLC: 3,600 MB/s</title></circle>
+<path class="m qlc" d="M287.6 63.6 l6 6 m0 -6 l-6 6"><title>2025 QLC: 3,200 MB/s</title></path>
+<circle class="m tlc" cx="290.6" cy="45.7" r="3.4"><title>2025 TLC: 5,600 MB/s</title></circle>
+</svg>
+</div>
+      </div>
+      <p class="source">▲ SLC · □ MLC · ● TLC · × QLC. One point per chip paper, placed at its ISSCC year. This redraws Figure 1 of <a href="https://doi.org/10.1109/MICRO56248.2022.00038" target="_blank" rel="noopener">Networked SSD (MICRO 2022)</a> and adds the chips published since. Interface bandwidth is the per-pin rate × 8 DQ.</p>
+
+      <ul class="takeaways">
+        <li><b>Through 2021, the chip grew faster than the bus.</b> TLC write throughput went from 7 MB/s (2011) to 184 MB/s (2021), 26× in ten years. The interface went from 200 MB/s to 2,000 MB/s over the same years, 10×.</li>
+        <li><b>Since 2021, the order has flipped.</b> The interface went from 2.0 to 5.6 Gb/s per pin in four years (2.8×). TLC write throughput went from 184 to 300 MB/s in three years (1.6×), and QLC from 40 to 85 MB/s in five (2.1×).</li>
+        <li><b>For writes, the number of dies that fill a channel has not moved.</b> 2,000 ÷ 184 in 2021 and 3,600 ÷ 300 in 2024 both come to about 11–12 TLC dies.<sup>†</sup></li>
+        <li><b>For reads, one die is already close to a full channel.</b> The 2021 Samsung chip reads at 1.84 GB/s on a 2.0 GB/s interface, and the 2022 chip at 1.64 GB/s on 2.4 GB/s.</li>
+        <li><b>QLC writes 3–7× slower than TLC of the same year.</b> Density is moving to 2 Tb QLC dies that write at 75–85 MB/s.</li>
+        <li><b>Command overhead is being handled with a separate command/address bus.</b> The 2025 Samsung and 2026 Kioxia/Sandisk chips support the SCA protocol.</li>
+      </ul>
+
+      <h3>Chips published since 2021</h3>
+      <div class="table-scroll">
+      <table class="spec gen chips">
+        <thead>
+          <tr><th>ISSCC</th><th>Vendor</th><th>Cell</th><th>Die</th><th>Write throughput</th><th>Interface</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>2021</th><td>Samsung</td><td>TLC</td><td>512 Gb, 7th-gen V-NAND</td><td>184 MB/s</td><td>2.0 Gb/s</td></tr>
+          <tr><th>2021</th><td>SK hynix</td><td>TLC</td><td>512 Gb, 176 layers</td><td>168 MB/s</td><td>1.6 Gb/s</td></tr>
+          <tr><th>2021</th><td>Intel</td><td>QLC</td><td>1 Tb, 144 tiers</td><td>40 MB/s</td><td>1.2 GT/s</td></tr>
+          <tr><th>2022</th><td>Samsung</td><td>TLC</td><td>1 Tb, 8th-gen V-NAND</td><td>164 MB/s</td><td>2.4 Gb/s</td></tr>
+          <tr><th>2022</th><td>Kioxia, Western Digital</td><td>QLC</td><td>1 Tb, 162 layers</td><td>60 MB/s</td><td>2.4 Gb/s</td></tr>
+          <tr><th>2022</th><td>SK hynix</td><td>QLC</td><td>1 Tb, 176 layers</td><td>40 MB/s</td><td>Pending</td></tr>
+          <tr><th>2022</th><td>Micron</td><td>QLC</td><td>1 Tb, 176 tiers</td><td>Pending</td><td>1.6 GT/s</td></tr>
+          <tr><th>2023</th><td>SK hynix</td><td>TLC</td><td>1 Tb, over 300 layers</td><td>194 MB/s</td><td>Pending</td></tr>
+          <tr><th>2024</th><td>Micron</td><td>TLC</td><td>1 Tb, 2YY tiers</td><td><b>&gt;300 MB/s</b></td><td>3.6 GT/s</td></tr>
+          <tr><th>2024</th><td>Samsung</td><td>QLC</td><td>1 Tb, 280 layers</td><td>41 MB/s</td><td>3.2 Gb/s</td></tr>
+          <tr><th>2025</th><td>Samsung</td><td>TLC</td><td>1 Tb, 4XX layers, wafer bonding</td><td>Pending</td><td><b>5.6 Gb/s</b></td></tr>
+          <tr><th>2025</th><td>SK hynix</td><td>QLC</td><td>2 Tb, 321 layers</td><td>75 MB/s</td><td>3.2 Gb/s</td></tr>
+          <tr><th>2026</th><td>Kioxia, Sandisk</td><td>QLC</td><td>2 Tb, 6 planes</td><td>&gt;85 MB/s</td><td>Pending</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Change log</h3>
+      <table class="spec">
+        <tbody>
+          <tr><th>Dec. 3, 2026</th><td>Sheet created. Points through 2021 are the data behind the original figure; 2021–2026 points are read from the ISSCC papers.</td></tr>
+        </tbody>
+      </table>
+
+      <p class="source"><sup>†</sup> Derived from the listed figures: interface bandwidth ÷ write throughput per chip.<br>
+      Source: ISSCC NAND Flash chip papers, 2008–2026. Points through 2021 follow the data set used for Figure 1 of <a href="https://doi.org/10.1109/MICRO56248.2022.00038" target="_blank" rel="noopener">Networked SSD</a>.</p>
+    </article>
+
     <article class="post" data-tags="memory" data-sub="hbm" data-gen="4" data-date="2026-12-03" id="hbm">
       <header>
         <h2 class="post-title">HBM</h2>
