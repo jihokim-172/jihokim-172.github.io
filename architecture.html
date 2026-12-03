@@ -44,6 +44,56 @@
         <p class="post-meta">Last updated Dec. 3, 2026 · <span class="tag">Memory</span></p>
       </header>
 
+      <h3>Bandwidth growth: pin rate vs. interface width</h3>
+      <figure class="fig">
+<svg class="chart" viewBox="0 0 640 290" role="img" aria-label="Growth relative to HBM1 on a log scale. Total DQ stays at 1x through HBM3E and doubles at HBM4. Data rate per pin rises to 13x. Bandwidth per stack rises to 26x.">
+<line class="grid" x1="60" y1="250.0" x2="510" y2="250.0"/>
+<text x="52" y="254.0" text-anchor="end">1×</text>
+<line class="grid" x1="60" y1="206.0" x2="510" y2="206.0"/>
+<text x="52" y="210.0" text-anchor="end">2×</text>
+<line class="grid" x1="60" y1="162.0" x2="510" y2="162.0"/>
+<text x="52" y="166.0" text-anchor="end">4×</text>
+<line class="grid" x1="60" y1="118.0" x2="510" y2="118.0"/>
+<text x="52" y="122.0" text-anchor="end">8×</text>
+<line class="grid" x1="60" y1="74.0" x2="510" y2="74.0"/>
+<text x="52" y="78.0" text-anchor="end">16×</text>
+<line class="grid" x1="60" y1="30.0" x2="510" y2="30.0"/>
+<text x="52" y="34.0" text-anchor="end">32×</text>
+<text x="60" y="270" text-anchor="middle">HBM1</text>
+<text x="148" y="270" text-anchor="middle">HBM2</text>
+<text x="236" y="270" text-anchor="middle">HBM2E</text>
+<text x="324" y="270" text-anchor="middle">HBM3</text>
+<text x="412" y="270" text-anchor="middle">HBM3E</text>
+<text x="500" y="270" text-anchor="middle">HBM4</text>
+<polyline class="ln dq" points="60.0,250.0 148.0,250.0 236.0,250.0 324.0,250.0 412.0,250.0 500.0,206.0"/>
+<polyline class="ln rate" points="60.0,250.0 148.0,187.7 236.0,147.8 324.0,118.0 412.0,103.8 500.0,87.2"/>
+<polyline class="ln bw" points="60.0,250.0 148.0,187.8 236.0,147.8 324.0,118.0 412.0,103.8 500.0,43.7"/>
+<circle class="pt" cx="60.0" cy="250.0" r="3.5"><title>HBM1: 128 GB/s</title></circle>
+<text class="val" x="60.0" y="241.0" text-anchor="middle">128 GB/s</text>
+<circle class="pt" cx="148.0" cy="187.8" r="3.5"><title>HBM2: 341 GB/s</title></circle>
+<text class="val" x="148.0" y="178.8" text-anchor="middle">341 GB/s</text>
+<circle class="pt" cx="236.0" cy="147.8" r="3.5"><title>HBM2E: 640 GB/s</title></circle>
+<text class="val" x="236.0" y="138.8" text-anchor="middle">640 GB/s</text>
+<circle class="pt" cx="324.0" cy="118.0" r="3.5"><title>HBM3: 1,024 GB/s</title></circle>
+<text class="val" x="324.0" y="109.0" text-anchor="middle">1,024 GB/s</text>
+<circle class="pt" cx="412.0" cy="103.8" r="3.5"><title>HBM3E: 1,280 GB/s</title></circle>
+<text class="val" x="412.0" y="94.8" text-anchor="middle">1,280 GB/s</text>
+<circle class="pt" cx="500.0" cy="43.7" r="3.5"><title>HBM4: 3.3 TB/s</title></circle>
+<text class="val" x="510.0" y="47.7">Bandwidth 3.3 TB/s</text>
+<text x="510.0" y="91.2">Pin rate 13 Gb/s</text>
+<text x="510.0" y="210.0">Total DQ 2,048</text>
+</svg>
+        <figcaption>Growth relative to HBM1, log scale. Highest published figure in each generation.</figcaption>
+      </figure>
+
+      <ul class="takeaways">
+        <li><b>Five generations kept the same width.</b> Total DQ stayed at 1,024 from HBM1 to HBM3E, so the 10× bandwidth gain came from pin rate alone (1 → 10 Gb/s).</li>
+        <li><b>HBM4 is the first generation to widen the interface.</b> Pin rate rose 1.3×, total DQ doubled, and bandwidth rose 2.6×.</li>
+        <li><b>Published silicon runs ahead of the standard.</b> JESD270-4A speed bins stop at 8.0 Gbps (2.0 TB/s); the ISSCC 2026 device reports 13 Gb/s (3.3 TB/s).</li>
+        <li><b>The first HBM4 device holds less than HBM3E.</b> 36 GB at 12-high against 48 GB at 16-high; the standard allows up to 64 GB.</li>
+        <li><b>Doubling the DQ count came with a lower I/O voltage and a logic base die.</b> VDDQ fell from 1.1 V to 0.75 V, and the base die moved from a DRAM process to 4 nm FinFET logic.</li>
+      </ul>
+
       <h3>Published silicon by generation</h3>
       <div class="table-scroll">
       <table class="spec gen">

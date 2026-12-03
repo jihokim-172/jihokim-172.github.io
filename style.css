@@ -279,6 +279,10 @@ p { margin: 0 0 14px; }
 .chart .ptitle { fill: var(--text); font-size: 13px; font-weight: 600; }
 .chart .bar { fill: var(--accent); }
 .chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .ln { fill: none; stroke-width: 1.5; stroke: var(--muted); stroke-linejoin: round; }
+.chart .ln.dq { stroke-dasharray: 5 4; }
+.chart .ln.bw { stroke: var(--accent); stroke-width: 2.5; }
+.chart .pt { fill: var(--accent); }
 .panels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
