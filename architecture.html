@@ -38,6 +38,89 @@
       글 추가 방법: 아래 article 블록을 복사해 맨 위에 붙이고 data-tags 에 주제를 적는다 (여러 개면 공백으로 구분).
       새 주제가 생기면 위 filters 에 같은 data-filter 값의 버튼을 하나 추가한다.
     -->
+    <article class="post" data-tags="memory" id="hbm">
+      <header>
+        <h2 class="post-title">HBM</h2>
+        <p class="post-meta">Last updated Dec. 3, 2026 · <span class="tag">Memory</span></p>
+      </header>
+
+      <h3>Published silicon by generation</h3>
+      <div class="table-scroll">
+      <table class="spec gen">
+        <thead>
+          <tr><th></th><th>HBM1</th><th>HBM2</th><th>HBM2E</th><th>HBM3</th><th>HBM3E</th><th>HBM4</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Paper</th><td>ISSCC 2014<br>SK hynix</td><td>ISSCC 2016, 2018<br>Samsung, SK hynix</td><td>ISSCC 2020<br>Samsung, SK hynix</td><td>ISSCC 2022, JSSC 2023<br>SK hynix, Samsung</td><td>ISSCC 2024<br>SK hynix</td><td>ISSCC 2026<br>Samsung</td></tr>
+
+          <tr class="group"><th colspan="7">Interface</th></tr>
+          <tr><th>Channels</th><td>8</td><td>8</td><td>8</td><td>16</td><td>16</td><td><b>32</b></td></tr>
+          <tr><th>Pseudo-channels</th><td>None</td><td>16</td><td>16</td><td>32</td><td>32</td><td>64</td></tr>
+          <tr><th>Total DQ</th><td>1,024</td><td>1,024</td><td>1,024</td><td>1,024</td><td>1,024</td><td><b>2,048</b></td></tr>
+          <tr><th>Data rate per pin</th><td>1.0 Gb/s</td><td>2.0–2.67 Gb/s</td><td>4.0–5.0 Gb/s</td><td>7.0–8.0 Gb/s</td><td>10.0 Gb/s</td><td>13.0 Gb/s</td></tr>
+          <tr><th>Bandwidth per stack</th><td>128 GB/s</td><td>256–341 GB/s</td><td>512–640 GB/s</td><td>896–1,024 GB/s</td><td>1,280 GB/s</td><td><b>3.3 TB/s</b></td></tr>
+          <tr><th>Burst length</th><td>2 / 4</td><td>2 / 4</td><td>4</td><td>8</td><td>Pending</td><td>Pending</td></tr>
+
+          <tr class="group"><th colspan="7">Stack</th></tr>
+          <tr><th>Capacity</th><td>1 GB</td><td>8 GB</td><td>16 GB</td><td>24 GB</td><td><b>48 GB</b></td><td>36 GB</td></tr>
+          <tr><th>Core die × height</th><td>Pending</td><td>Pending</td><td>8-high</td><td>16 Gb × 12-high</td><td>24 Gb × 16-high</td><td>24 Gb × 12-high</td></tr>
+          <tr><th>Die size</th><td>Pending</td><td>8 × 12 mm</td><td>10 × 11 mm</td><td>11 × 11 mm</td><td>11 × 11 mm</td><td>12.8 × 11 mm</td></tr>
+          <tr><th>Microbump pitch</th><td>Pending</td><td>Pending</td><td>Pending</td><td>96 × 110 µm</td><td>96 × 110 µm</td><td>70 × 110 µm</td></tr>
+
+          <tr class="group"><th colspan="7">Power and process</th></tr>
+          <tr><th>VDDQ</th><td>1.2 V</td><td>1.2 V</td><td>1.1–1.2 V</td><td>1.1 V</td><td>1.1 V</td><td><b>0.75 V</b></td></tr>
+          <tr><th>VDDC</th><td>1.2 V</td><td>1.2 V</td><td>1.1–1.2 V</td><td>1.1 V</td><td>1.1 V</td><td>1.05 V</td></tr>
+          <tr><th>Core die process</th><td>29 nm</td><td>20 nm (Samsung)</td><td>Pending</td><td>1z nm</td><td>4th-gen 10 nm class</td><td>6th-gen 10 nm class</td></tr>
+          <tr><th>Base die process</th><td>DRAM</td><td>DRAM</td><td>DRAM</td><td>DRAM</td><td>DRAM</td><td><b>4 nm FinFET logic</b></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>JEDEC standard</h3>
+      <table class="spec cmp">
+        <thead>
+          <tr><th></th><th>HBM3</th><th>HBM4</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Document</th><td>JESD238A (Jan. 2023)</td><td>JESD270-4A (Nov. 2025)</td></tr>
+
+          <tr class="group"><th colspan="3">Interface</th></tr>
+          <tr><th>Channels</th><td>Pending</td><td>Up to 32</td></tr>
+          <tr><th>Pseudo-channels</th><td>Pending</td><td>2 per channel, up to 64</td></tr>
+          <tr><th>DQ</th><td>Pending</td><td>64 per channel; 2,048 per stack<sup>†</sup></td></tr>
+          <tr><th>Speed bins</th><td>Pending</td><td>4.8–8.0 Gbps per pin, in 0.4 Gbps steps</td></tr>
+          <tr><th>Bandwidth per stack</th><td>Pending</td><td>2.0 TB/s at 8.0 Gbps<sup>†</sup></td></tr>
+          <tr><th>Prefetch, burst length</th><td>Pending</td><td>256 bits per pseudo-channel, BL 8</td></tr>
+          <tr><th>Command/address</th><td>Pending</td><td>Row R[9:0] and column C[7:0], separate buses, DDR</td></tr>
+
+          <tr class="group"><th colspan="3">Stack</th></tr>
+          <tr><th>Core die density</th><td>Pending</td><td>24 Gb, 32 Gb</td></tr>
+          <tr><th>Stack height</th><td>Pending</td><td>4, 8, 12, 16</td></tr>
+          <tr><th>Maximum capacity</th><td>Pending</td><td>64 GB (32 Gb × 16-high)<sup>†</sup></td></tr>
+          <tr><th>Banks per channel</th><td>Pending</td><td>16, 32, 48, or 64</td></tr>
+
+          <tr class="group"><th colspan="3">Power</th></tr>
+          <tr><th>VDDC (typical)</th><td>Pending</td><td>1.05 V or 1.00 V</td></tr>
+          <tr><th>VDDQ (typical)</th><td>Pending</td><td>0.7, 0.75, 0.8, or 0.9 V</td></tr>
+          <tr><th>VDDQL (Tx driver)</th><td>Pending</td><td>0.4 V</td></tr>
+          <tr><th>VPP</th><td>Pending</td><td>1.8 V</td></tr>
+
+          <tr class="group"><th colspan="3">Reliability</th></tr>
+          <tr><th>Row hammer</th><td>Pending</td><td>DRFM (directed refresh management)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Change log</h3>
+      <table class="spec">
+        <tbody>
+          <tr><th>Dec. 3, 2026</th><td>Sheet created from the HBM3, HBM3E, and HBM4 papers and JESD270-4A.</td></tr>
+        </tbody>
+      </table>
+
+      <p class="source"><sup>†</sup> Derived from the listed figures: channels × DQ per channel, total DQ × data rate ÷ 8, and core die density × stack height.<br>
+      Source: HBM3, <a href="https://doi.org/10.1109/JSSC.2022.3193354" target="_blank" rel="noopener">Park et al., JSSC 2023</a> (SK hynix), whose Table I also gives the HBM1–HBM2E figures; HBM3 at 8.0 Gb/s and 1,024 GB/s, <a href="https://doi.org/10.1109/JSSC.2022.3232096" target="_blank" rel="noopener">Ryu et al., JSSC 2023</a> (Samsung); HBM3E, <a href="https://doi.org/10.1109/ISSCC49657.2024.10454440" target="_blank" rel="noopener">Lee et al., ISSCC 2024</a> (SK hynix); HBM4, <a href="https://doi.org/10.1109/ISSCC49663.2026.11409139" target="_blank" rel="noopener">Joo et al., ISSCC 2026</a> (Samsung). HBM1 and HBM2 process nodes from the titles of <a href="https://doi.org/10.1109/ISSCC.2014.6757501" target="_blank" rel="noopener">ISSCC 2014 25.2</a> and <a href="https://doi.org/10.1109/ISSCC.2016.7418034" target="_blank" rel="noopener">ISSCC 2016 18.2</a>. Standard: <a href="https://www.jedec.org/" target="_blank" rel="noopener">JEDEC JESD270-4A</a>.</p>
+    </article>
+
     <article class="post" data-tags="supercomputer">
       <header>
         <h2 class="post-title">LineShine and HANGANG: the TOP500 No. 1 and Korea’s No. 1</h2>

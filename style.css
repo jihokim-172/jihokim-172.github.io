@@ -315,6 +315,11 @@ p { margin: 0 0 14px; }
 }
 .spec tr.group:first-child th { padding-top: 2px; }
 .spec sup { color: var(--muted); line-height: 0; }
+.table-scroll { overflow-x: auto; }
+.spec.gen { min-width: 760px; font-size: 0.85rem; }
+.spec.gen th { width: 16%; }
+.spec.gen td { width: 14%; }
+.spec.gen thead th { color: var(--text); font-weight: 700; font-size: 0.92rem; padding: 6px 10px; border-bottom: 2px solid var(--text); }
 .spec.cmp th { width: 24%; }
 .spec.cmp td { width: 38%; }
 .spec.cmp thead th { color: var(--text); font-weight: 700; font-size: 0.95rem; padding: 6px 10px; border-bottom: 2px solid var(--text); }
