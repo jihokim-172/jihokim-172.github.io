@@ -288,6 +288,8 @@ p { margin: 0 0 14px; }
 .chart .m.tlc { fill: var(--accent); stroke: var(--accent); }
 .chart .mark { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
 .panels.duo { grid-template-columns: 1fr 1fr; }
+.spec.topo th { width: 22%; }
+.spec.topo td { width: auto; }
 .spec.chips th { width: 9%; }
 .spec.chips td { width: auto; }
 .panels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
