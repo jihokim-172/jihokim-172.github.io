@@ -33,6 +33,13 @@
       <button type="button" class="chip" data-filter="interconnect" aria-pressed="false">Interconnect</button>
       <button type="button" class="chip" data-filter="supercomputer" aria-pressed="false">Supercomputer</button>
     </div>
+    <div class="filters sub" data-parent="memory" role="group" aria-label="Filter Memory posts" hidden>
+      <button type="button" class="chip" data-sub="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-sub="ddr" aria-pressed="false">DDR</button>
+      <button type="button" class="chip" data-sub="gddr" aria-pressed="false">GDDR</button>
+      <button type="button" class="chip" data-sub="lpddr" aria-pressed="false">LPDDR</button>
+      <button type="button" class="chip" data-sub="hbm" aria-pressed="false">HBM</button>
+    </div>
     <div class="filters sub" data-parent="interconnect" role="group" aria-label="Filter Interconnect posts" hidden>
       <button type="button" class="chip" data-sub="all" aria-pressed="true">All</button>
       <button type="button" class="chip" data-sub="background" aria-pressed="false">Background</button>
@@ -42,10 +49,10 @@
     <!--
       글 추가 방법: 아래 article 블록을 복사해 맨 위에 붙이고 data-tags 에 주제를 적는다 (여러 개면 공백으로 구분).
       새 주제가 생기면 위 filters 에 같은 data-filter 값의 버튼을 하나 추가한다.
-      하위 구분: Interconnect 글에는 data-sub="background" 또는 data-sub="real-system" 을 함께 적는다.
+      하위 구분: Memory 글에는 data-sub="ddr|gddr|lpddr|hbm", Interconnect 글에는 data-sub="background" 또는 data-sub="real-system" 을 함께 적는다.
       다른 주제에 하위 구분을 만들려면 filters sub 블록을 복사해 data-parent 를 그 주제로 바꾼다.
     -->
-    <article class="post" data-tags="memory" id="hbm">
+    <article class="post" data-tags="memory" data-sub="hbm" id="hbm">
       <header>
         <h2 class="post-title">HBM</h2>
         <p class="post-meta">Last updated Dec. 3, 2026 · <span class="tag">Memory</span></p>
