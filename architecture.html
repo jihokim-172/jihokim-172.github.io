@@ -329,6 +329,9 @@
         <li><b>HBM4 is the first generation to widen the interface.</b> Pin rate rose 1.3×, total DQ doubled, and bandwidth rose 2.6×.</li>
         <li><b>Published silicon runs ahead of the standard.</b> JESD270-4A speed bins stop at 8.0 Gbps (2.0 TB/s); the ISSCC 2026 device reports 13 Gb/s (3.3 TB/s).</li>
         <li><b>The first HBM4 device holds less than HBM3E.</b> 36 GB at 12-high against 48 GB at 16-high; the standard allows up to 64 GB.</li>
+        <li><b>HBM3 changed the electrical interface, not only the speed.</b> It added a 0.4 V low-swing driver supply (VDDQL), cut VPP from 2.5 V to 1.8 V, and doubled the burst length to 8.</li>
+        <li><b>Error correction moved onto the die in steps.</b> Parity in HBM1, ECC storage cells in HBM2, on-die SECDED in HBM2E, and on-die Reed–Solomon with scrubbing in HBM3.</li>
+        <li><b>Capacity grew on two axes.</b> Core die density rose 2 → 8 → 16 → 24 Gb while stack height rose 4 → 8 → 12 → 16.</li>
         <li><b>Doubling the DQ count came with a lower I/O voltage and a logic base die.</b> VDDQ fell from 1.1 V to 0.75 V, and the base die moved from a DRAM process to 4 nm FinFET logic.</li>
       </ul>
 
@@ -339,7 +342,7 @@
           <tr><th></th><th>HBM1</th><th>HBM2</th><th>HBM2E</th><th>HBM3</th><th>HBM3E</th><th>HBM4</th></tr>
         </thead>
         <tbody>
-          <tr><th>Paper</th><td>ISSCC 2014<br>SK hynix</td><td>ISSCC 2016, 2018<br>Samsung, SK hynix</td><td>ISSCC 2020<br>Samsung, SK hynix</td><td>ISSCC 2022, JSSC 2023<br>SK hynix, Samsung</td><td>ISSCC 2024<br>SK hynix</td><td>ISSCC 2026<br>Samsung</td></tr>
+          <tr><th>Paper</th><td>ISSCC 2014, JSSC 2015<br>SK hynix</td><td>ISSCC 2016, 2018; JSSC 2017<br>SK hynix, Samsung</td><td>ISSCC 2020, JSSC 2021<br>Samsung, SK hynix</td><td>JSSC 2023 (two papers)<br>SK hynix, Samsung</td><td>ISSCC 2024<br>SK hynix</td><td>ISSCC 2026<br>Samsung</td></tr>
 
           <tr class="group"><th colspan="7">Interface</th></tr>
           <tr><th>Channels</th><td>8</td><td>8</td><td>8</td><td>16</td><td>16</td><td><b>32</b></td></tr>
@@ -351,15 +354,44 @@
 
           <tr class="group"><th colspan="7">Stack</th></tr>
           <tr><th>Capacity</th><td>1 GB</td><td>8 GB</td><td>16 GB</td><td>24 GB</td><td><b>48 GB</b></td><td>36 GB</td></tr>
-          <tr><th>Core die × height</th><td>Pending</td><td>Pending</td><td>8-high</td><td>16 Gb × 12-high</td><td>24 Gb × 16-high</td><td>24 Gb × 12-high</td></tr>
-          <tr><th>Die size</th><td>Pending</td><td>8 × 12 mm</td><td>10 × 11 mm</td><td>11 × 11 mm</td><td>11 × 11 mm</td><td>12.8 × 11 mm</td></tr>
-          <tr><th>Microbump pitch</th><td>Pending</td><td>Pending</td><td>Pending</td><td>96 × 110 µm</td><td>96 × 110 µm</td><td>70 × 110 µm</td></tr>
+          <tr><th>Core die × height</th><td>2 Gb × 4-high</td><td>8 Gb × 2, 4, or 8-high</td><td>16 Gb × 8-high</td><td>16 Gb × 12-high</td><td>24 Gb × 16-high</td><td>24 Gb × 12-high</td></tr>
+          <tr><th>Die size</th><td>5.10 × 6.91 mm</td><td>8 × 12 mm</td><td>10 × 11 mm</td><td>11 × 11 mm</td><td>11 × 11 mm</td><td>12.8 × 11 mm</td></tr>
+          <tr><th>Microbump pitch</th><td>48 × 55 µm</td><td>Pending</td><td>48 × 55 µm</td><td>96 × 110 µm</td><td>96 × 110 µm</td><td>70 × 110 µm</td></tr>
+          <tr><th>TSV count</th><td>Pending</td><td>More than 5,000 (Samsung)</td><td>Pending</td><td>Pending</td><td>Pending</td><td>4× HBM3E</td></tr>
 
           <tr class="group"><th colspan="7">Power and process</th></tr>
           <tr><th>VDDQ</th><td>1.2 V</td><td>1.2 V</td><td>1.1–1.2 V</td><td>1.1 V</td><td>1.1 V</td><td><b>0.75 V</b></td></tr>
           <tr><th>VDDC</th><td>1.2 V</td><td>1.2 V</td><td>1.1–1.2 V</td><td>1.1 V</td><td>1.1 V</td><td>1.05 V</td></tr>
-          <tr><th>Core die process</th><td>29 nm</td><td>20 nm (Samsung)</td><td>Pending</td><td>1z nm</td><td>4th-gen 10 nm class</td><td>6th-gen 10 nm class</td></tr>
+          <tr><th>VDDQL (Tx driver)</th><td>None</td><td>None</td><td>None</td><td><b>0.4 V</b></td><td>0.4 V</td><td>0.4 V</td></tr>
+          <tr><th>VPP</th><td>2.5 V</td><td>2.5 V</td><td>2.5 V</td><td><b>1.8 V</b></td><td>1.8 V</td><td>1.8 V</td></tr>
+          <tr><th>Core die process</th><td>29 nm</td><td>2z nm (SK hynix)<br>20 nm (Samsung)</td><td>1y nm (SK hynix)<br>2nd-gen 10 nm class (Samsung)</td><td>1z nm (SK hynix)<br>3rd-gen 10 nm class (Samsung)</td><td>4th-gen 10 nm class<sup>‡</sup></td><td>6th-gen 10 nm class</td></tr>
           <tr><th>Base die process</th><td>DRAM</td><td>DRAM</td><td>DRAM</td><td>DRAM</td><td>DRAM</td><td><b>4 nm FinFET logic</b></td></tr>
+
+          <tr class="group"><th colspan="7">Reliability</th></tr>
+          <tr><th>Error protection</th><td>Data and address parity</td><td>ECC storage cells, 1 Gb per die; no on-die engine</td><td>On-die SECDED (104, 96) (Samsung)</td><td>On-die Reed–Solomon (19, 17) with error check and scrub</td><td>Same symbol-level correction as HBM3</td><td>Pending</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Papers</h3>
+      <div class="table-scroll">
+      <table class="spec gen">
+        <thead>
+          <tr><th>Paper</th><th>Generation</th><th>Vendor</th><th>Capacity</th><th>Pin rate</th><th>Bandwidth</th><th>Process</th><th>Main techniques</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>ISSCC 2014</th><td>HBM1</td><td>SK hynix</td><td>8 Gb (2 Gb × 4)</td><td>1.0 Gb/s</td><td>128 GB/s</td><td>29 nm</td><td>Microbump impedance monitoring, pad loopback test</td></tr>
+          <tr><th>JSSC 2015</th><td>HBM1</td><td>SK hynix</td><td>8 Gb (2 Gb × 4)</td><td>1.0 Gb/s</td><td>128 GB/s</td><td>Not stated</td><td>Extended version of ISSCC 2014</td></tr>
+          <tr><th>ISSCC 2016</th><td>HBM2</td><td>SK hynix</td><td>64 Gb (8 Gb × 8)</td><td>2.0 Gb/s</td><td>256 GB/s</td><td>2z nm</td><td>Peripheral circuits moved to the base die, small-swing TSV interface</td></tr>
+          <tr><th>JSSC 2017</th><td>HBM2</td><td>Samsung</td><td>64 Gb (8 Gb × 8)</td><td>2.4 Gb/s</td><td>307 GB/s</td><td>20 nm</td><td>At-speed wafer-level I/O test, temperature-aware adaptive refresh</td></tr>
+          <tr><th>ISSCC 2018</th><td>HBM2</td><td>SK hynix</td><td>64 Gb (8 Gb × 8)</td><td>2.67 Gb/s<sup>†</sup></td><td>341 GB/s</td><td>Not stated</td><td>Spiral point-to-point TSV, bank-group data control</td></tr>
+          <tr><th>ISSCC 2020</th><td>HBM2E</td><td>Samsung</td><td>16 GB (16 Gb × 8)</td><td>5.0 Gb/s</td><td>640 GB/s</td><td>2nd-gen 10 nm class</td><td>Data-bus window extension, on-die ECC paired with system ECC</td></tr>
+          <tr><th>ISSCC 2020</th><td>HBM2E</td><td>SK hynix</td><td>128 Gb (16 Gb × 8)</td><td>4.0 Gb/s</td><td>512 GB/s</td><td>1y nm</td><td>Pseudo quarter-bank structure, power dispersion, at-speed PMBIST</td></tr>
+          <tr><th>JSSC 2021</th><td>HBM2E</td><td>Samsung</td><td>16 GB (16 Gb × 8)</td><td>5.0 Gb/s</td><td>640 GB/s</td><td>2nd-gen 10 nm class</td><td>Extended version of ISSCC 2020, adds scrubbing</td></tr>
+          <tr><th>JSSC 2023</th><td>HBM3</td><td>SK hynix</td><td>192 Gb (16 Gb × 12)</td><td>7.0 Gb/s</td><td>896 GB/s</td><td>1z nm</td><td>TSV auto-calibration, machine-learning layout optimization</td></tr>
+          <tr><th>JSSC 2023</th><td>HBM3</td><td>Samsung</td><td>16 GB (16 Gb × 8)</td><td>8.0 Gb/s</td><td>1,024 GB/s</td><td>3rd-gen 10 nm class</td><td>Source-synchronized data bus, symbol-based on-die error control</td></tr>
+          <tr><th>ISSCC 2024</th><td>HBM3E</td><td>SK hynix</td><td>48 GB (24 Gb × 16)</td><td>10.0 Gb/s</td><td>1,280 GB/s</td><td>Not stated</td><td>All-around power TSV, 6-phase RDQS</td></tr>
+          <tr><th>ISSCC 2026</th><td>HBM4</td><td>Samsung</td><td>36 GB (24 Gb × 12)</td><td>13.0 Gb/s</td><td>3.3 TB/s</td><td>6th-gen 10 nm class; 4 nm base die</td><td>Per-channel TSV RDQS auto-calibration, fully programmable MBIST</td></tr>
         </tbody>
       </table>
       </div>
@@ -402,11 +434,13 @@
       <table class="spec">
         <tbody>
           <tr><th>Dec. 3, 2026</th><td>Sheet created from the HBM3, HBM3E, and HBM4 papers and JESD270-4A.</td></tr>
+          <tr><th>Dec. 3, 2026</th><td>Added the HBM1, HBM2, and HBM2E papers: stack, die size, microbump pitch, process, VDDQL, VPP, and error protection rows, and the per-paper table.</td></tr>
         </tbody>
       </table>
 
-      <p class="source"><sup>†</sup> Derived from the listed figures: channels × DQ per channel, total DQ × data rate ÷ 8, and core die density × stack height.<br>
-      Source: HBM3, <a href="https://doi.org/10.1109/JSSC.2022.3193354" target="_blank" rel="noopener">Park et al., JSSC 2023</a> (SK hynix), whose Table I also gives the HBM1–HBM2E figures; HBM3 at 8.0 Gb/s and 1,024 GB/s, <a href="https://doi.org/10.1109/JSSC.2022.3232096" target="_blank" rel="noopener">Ryu et al., JSSC 2023</a> (Samsung); HBM3E, <a href="https://doi.org/10.1109/ISSCC49657.2024.10454440" target="_blank" rel="noopener">Lee et al., ISSCC 2024</a> (SK hynix); HBM4, <a href="https://doi.org/10.1109/ISSCC49663.2026.11409139" target="_blank" rel="noopener">Joo et al., ISSCC 2026</a> (Samsung). HBM1 and HBM2 process nodes from the titles of <a href="https://doi.org/10.1109/ISSCC.2014.6757501" target="_blank" rel="noopener">ISSCC 2014 25.2</a> and <a href="https://doi.org/10.1109/ISSCC.2016.7418034" target="_blank" rel="noopener">ISSCC 2016 18.2</a>. Standard: <a href="https://www.jedec.org/" target="_blank" rel="noopener">JEDEC JESD270-4A</a>.</p>
+      <p class="source"><sup>†</sup> Derived from the listed figures: channels × DQ per channel, total DQ × data rate ÷ 8 (and its inverse), and core die density × stack height.<br>
+      <sup>‡</sup> From the HBM3E comparison column of the Samsung HBM4 paper; the SK hynix HBM3E paper does not state a process.<br>
+      Source: HBM3, <a href="https://doi.org/10.1109/JSSC.2022.3193354" target="_blank" rel="noopener">Park et al., JSSC 2023</a> (SK hynix), whose Table I also gives the HBM1–HBM2E figures; HBM3 at 8.0 Gb/s and 1,024 GB/s, <a href="https://doi.org/10.1109/JSSC.2022.3232096" target="_blank" rel="noopener">Ryu et al., JSSC 2023</a> (Samsung); HBM3E, <a href="https://doi.org/10.1109/ISSCC49657.2024.10454440" target="_blank" rel="noopener">Lee et al., ISSCC 2024</a> (SK hynix); HBM4, <a href="https://doi.org/10.1109/ISSCC49663.2026.11409139" target="_blank" rel="noopener">Joo et al., ISSCC 2026</a> (Samsung). HBM1, <a href="https://doi.org/10.1109/ISSCC.2014.6757501" target="_blank" rel="noopener">Lee et al., ISSCC 2014</a> and <a href="https://doi.org/10.1109/JSSC.2014.2360379" target="_blank" rel="noopener">JSSC 2015</a> (SK hynix); HBM2, <a href="https://doi.org/10.1109/ISSCC.2016.7418035" target="_blank" rel="noopener">Lee et al., ISSCC 2016</a> and <a href="https://doi.org/10.1109/ISSCC.2018.8310257" target="_blank" rel="noopener">Cho et al., ISSCC 2018</a> (SK hynix), <a href="https://doi.org/10.1109/JSSC.2016.2602221" target="_blank" rel="noopener">Sohn et al., JSSC 2017</a> (Samsung); HBM2E, <a href="https://doi.org/10.1109/ISSCC19947.2020.9063110" target="_blank" rel="noopener">Oh et al., ISSCC 2020</a> and <a href="https://doi.org/10.1109/JSSC.2020.3027360" target="_blank" rel="noopener">Chun et al., JSSC 2021</a> (Samsung), <a href="https://doi.org/10.1109/ISSCC19947.2020.9062977" target="_blank" rel="noopener">Lee et al., ISSCC 2020</a> (SK hynix). Standard: <a href="https://www.jedec.org/" target="_blank" rel="noopener">JEDEC JESD270-4A</a>.</p>
     </article>
 
     <article class="post" data-tags="supercomputer" data-sub="top500 korea" data-date="2026-11-28">
