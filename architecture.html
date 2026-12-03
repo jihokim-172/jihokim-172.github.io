@@ -50,7 +50,7 @@
       <button type="button" class="chip" data-sub="nand" aria-pressed="false">NAND Flash</button>
     </div>
     <div class="filters sub" data-parent="interconnect" role="group" aria-label="Filter Interconnect posts" hidden>
-      <button type="button" class="chip" data-sub="background" aria-pressed="false">Background</button>
+      <button type="button" class="chip" data-sub="basics" aria-pressed="false">Basics</button>
       <button type="button" class="chip" data-sub="real-system" aria-pressed="false">Real system</button>
     </div>
     <div class="filters sub" data-parent="supercomputer" role="group" aria-label="Filter Supercomputer posts" hidden>
@@ -64,7 +64,7 @@
       글마다 data-date="YYYY-MM-DD" 를 적는다. 화면은 이 날짜의 최신순으로 자동 정렬된다 (표를 고친 날은 이 값도 바꾼다).
       같은 계열 안에서 세대별로 글을 나눌 때는 data-gen="5" 처럼 세대 숫자를 적는다 (DDR5 = 5, HBM3E = 3.5).
       하위 구분을 고른 화면은 세대가 높은 글이 위, 세대가 같으면 최신순이다. All 과 주제 화면은 최신순이다.
-      하위 구분: Memory 글에는 data-sub="ddr|gddr|lpddr|hbm", Interconnect 글에는 data-sub="background" 또는 data-sub="real-system" 을 함께 적는다.
+      하위 구분: Memory 글에는 data-sub="ddr|gddr|lpddr|hbm", Interconnect 글에는 data-sub="basics" 또는 data-sub="real-system" 을 함께 적는다.
       다른 주제에 하위 구분을 만들려면 filters sub 블록을 복사해 data-parent 를 그 주제로 바꾼다.
     -->
     <article class="post" data-tags="storage" data-sub="ssd" data-date="2026-12-03" id="networked-ssd-review">
