@@ -33,6 +33,12 @@
       <button type="button" class="chip" data-filter="interconnect" aria-pressed="false">Interconnect</button>
       <button type="button" class="chip" data-filter="supercomputer" aria-pressed="false">Supercomputer</button>
     </div>
+    <div class="filters sub" data-parent="conferences" role="group" aria-label="Filter Conferences posts" hidden>
+      <button type="button" class="chip" data-sub="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-sub="isca" aria-pressed="false">ISCA</button>
+      <button type="button" class="chip" data-sub="micro" aria-pressed="false">MICRO</button>
+      <button type="button" class="chip" data-sub="hpca" aria-pressed="false">HPCA</button>
+    </div>
     <div class="filters sub" data-parent="memory" role="group" aria-label="Filter Memory posts" hidden>
       <button type="button" class="chip" data-sub="all" aria-pressed="true">All</button>
       <button type="button" class="chip" data-sub="ddr" aria-pressed="false">DDR</button>
@@ -40,19 +46,31 @@
       <button type="button" class="chip" data-sub="lpddr" aria-pressed="false">LPDDR</button>
       <button type="button" class="chip" data-sub="hbm" aria-pressed="false">HBM</button>
     </div>
+    <div class="filters sub" data-parent="storage" role="group" aria-label="Filter Storage posts" hidden>
+      <button type="button" class="chip" data-sub="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-sub="ssd" aria-pressed="false">SSD</button>
+      <button type="button" class="chip" data-sub="controller" aria-pressed="false">Controller</button>
+      <button type="button" class="chip" data-sub="nand" aria-pressed="false">NAND Flash</button>
+    </div>
     <div class="filters sub" data-parent="interconnect" role="group" aria-label="Filter Interconnect posts" hidden>
       <button type="button" class="chip" data-sub="all" aria-pressed="true">All</button>
       <button type="button" class="chip" data-sub="background" aria-pressed="false">Background</button>
       <button type="button" class="chip" data-sub="real-system" aria-pressed="false">Real system</button>
     </div>
+    <div class="filters sub" data-parent="supercomputer" role="group" aria-label="Filter Supercomputer posts" hidden>
+      <button type="button" class="chip" data-sub="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-sub="top500" aria-pressed="false">TOP500</button>
+      <button type="button" class="chip" data-sub="korea" aria-pressed="false">Korea</button>
+    </div>
 
     <!--
       글 추가 방법: 아래 article 블록을 복사해 맨 위에 붙이고 data-tags 에 주제를 적는다 (여러 개면 공백으로 구분).
       새 주제가 생기면 위 filters 에 같은 data-filter 값의 버튼을 하나 추가한다.
+      글마다 data-date="YYYY-MM-DD" 를 적는다. 화면은 이 날짜의 최신순으로 자동 정렬된다 (표를 고친 날은 이 값도 바꾼다).
       하위 구분: Memory 글에는 data-sub="ddr|gddr|lpddr|hbm", Interconnect 글에는 data-sub="background" 또는 data-sub="real-system" 을 함께 적는다.
       다른 주제에 하위 구분을 만들려면 filters sub 블록을 복사해 data-parent 를 그 주제로 바꾼다.
     -->
-    <article class="post" data-tags="memory" data-sub="hbm" id="hbm">
+    <article class="post" data-tags="memory" data-sub="hbm" data-date="2026-12-03" id="hbm">
       <header>
         <h2 class="post-title">HBM</h2>
         <p class="post-meta">Last updated Dec. 3, 2026 · <span class="tag">Memory</span></p>
@@ -185,7 +203,7 @@
       Source: HBM3, <a href="https://doi.org/10.1109/JSSC.2022.3193354" target="_blank" rel="noopener">Park et al., JSSC 2023</a> (SK hynix), whose Table I also gives the HBM1–HBM2E figures; HBM3 at 8.0 Gb/s and 1,024 GB/s, <a href="https://doi.org/10.1109/JSSC.2022.3232096" target="_blank" rel="noopener">Ryu et al., JSSC 2023</a> (Samsung); HBM3E, <a href="https://doi.org/10.1109/ISSCC49657.2024.10454440" target="_blank" rel="noopener">Lee et al., ISSCC 2024</a> (SK hynix); HBM4, <a href="https://doi.org/10.1109/ISSCC49663.2026.11409139" target="_blank" rel="noopener">Joo et al., ISSCC 2026</a> (Samsung). HBM1 and HBM2 process nodes from the titles of <a href="https://doi.org/10.1109/ISSCC.2014.6757501" target="_blank" rel="noopener">ISSCC 2014 25.2</a> and <a href="https://doi.org/10.1109/ISSCC.2016.7418034" target="_blank" rel="noopener">ISSCC 2016 18.2</a>. Standard: <a href="https://www.jedec.org/" target="_blank" rel="noopener">JEDEC JESD270-4A</a>.</p>
     </article>
 
-    <article class="post" data-tags="supercomputer">
+    <article class="post" data-tags="supercomputer" data-sub="top500 korea" data-date="2026-11-28">
       <header>
         <h2 class="post-title">LineShine and HANGANG: the TOP500 No. 1 and Korea’s No. 1</h2>
         <p class="post-meta">Nov. 28, 2026 · <span class="tag">Supercomputer</span></p>
@@ -230,7 +248,7 @@
       Source: <a href="https://top500.org/lists/top500/list/2026/11/" target="_blank" rel="noopener">TOP500 list, November 2026</a> and the system pages for <a href="https://top500.org/system/180490/" target="_blank" rel="noopener">LineShine</a> and <a href="https://top500.org/system/180515/" target="_blank" rel="noopener">HANGANG</a>. LineShine node and memory details from the <a href="https://www.newswise.com/articles/no-1-on-top500-and-hpcg-lineshine-supercomputer-introduces-a-new-architecture-for-hpc-ai-converged-scientific-computing" target="_blank" rel="noopener">NSCS press release</a>; HANGANG GPU count from the government announcement as reported by <a href="https://www.koreatimes.co.kr/amp/business/tech-science/20261102/korea-unveils-276-mil-hangang-supercomputer" target="_blank" rel="noopener">The Korea Times</a>.</p>
     </article>
 
-    <article class="post" data-tags="conferences">
+    <article class="post" data-tags="conferences" data-sub="isca micro hpca" data-date="2026-11-24">
       <header>
         <h2 class="post-title">ISCA, MICRO, HPCA papers, 2008–2026</h2>
         <p class="post-meta">Nov. 24, 2026 · <span class="tag">Conferences</span></p>
@@ -620,6 +638,9 @@
       var posts = document.querySelectorAll('.post');
       var none = document.getElementById('no-posts');
       var topic = 'all', sub = 'all';
+      Array.prototype.slice.call(posts).sort(function (a, b) {
+        return (b.dataset.date || '').localeCompare(a.dataset.date || '');
+      }).forEach(function (post) { none.parentNode.insertBefore(post, none); });
       function press(group, chip) {
         group.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
       }
