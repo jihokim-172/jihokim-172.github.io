@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Computer Architecture — Jiho Kim’s something new</title>
   <meta name="description" content="Notes, analyses, and materials on computer architecture by Jiho Kim.">
-  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
   <header class="site-header">
@@ -78,18 +78,18 @@
 
       <h3>Who is announcing what</h3>
       <div class="table-scroll">
-      <table class="spec">
+      <table class="spec auto4">
         <thead>
-          <tr><th>Group</th><th>Organization</th><th>Announced in 2026</th><th>Vendor’s own claim</th></tr>
+          <tr><th>Group</th><th>Who</th><th>Announced in 2026</th><th>Their own claim</th></tr>
         </thead>
         <tbody>
-          <tr><th rowspan="3">EDA vendors</th><td>Cadence</td><td>ChipStack AI Super Agent for design and verification (Feb.); Computex demo (Jun. 1)</td><td>“Bounded Level 5 in one domain”; the super agent overall at “advanced Level 4”. RTL validation cycles 40× faster</td></tr>
-          <tr><td>Synopsys</td><td>AgentEngineer; spec-to-RTL workflow (Mar. 11); autonomous design verification workflow built with NVIDIA models (Jul.)</td><td>L4 for spec-to-RTL, L5 capabilities for long-horizon agents. Validated RTL 50× faster</td></tr>
-          <tr><td>Siemens EDA</td><td>Fuse EDA AI agent (Mar. 16); self-verifying agent loops (Jul. 26)</td><td>No numbered autonomy level</td></tr>
-          <tr><th>Chip company</th><td>NVIDIA</td><td>Agent Toolkit expansion for engineering software (Jul.); models used inside the Synopsys and Cadence agents</td><td>A GPU design task that took eight engineers ten months now runs overnight</td></tr>
-          <tr><th rowspan="2">Startups</th><td>ChipAgents</td><td>Agents for RTL design and verification; Series A expanded to $134M</td><td>—</td></tr>
-          <tr><td>Ricursive Intelligence</td><td>Founded by the AlphaChip authors; $300M Series A at a $4B valuation after a $35M seed</td><td>Platform to cover placement through design verification</td></tr>
-          <tr><th>Research</th><td>Google DeepMind</td><td>AlphaChip (reinforcement-learning placement), in use since 2020</td><td>Layouts used in every Google TPU generation since 2020 and in Axion; extended by MediaTek</td></tr>
+          <tr><th rowspan="3">EDA</th><td>Cadence</td><td>ChipStack AI Super Agent for design and verification (Feb.), Computex demo (Jun.)</td><td>“Bounded Level 5” in one domain, “advanced Level 4” overall; RTL validation 40× faster</td></tr>
+          <tr><td>Synopsys</td><td>AgentEngineer spec-to-RTL workflow (Mar.), autonomous verification workflow (Jul.)</td><td>L4 on spec-to-RTL, L5 on long-horizon agents; validated RTL 50× faster</td></tr>
+          <tr><td>Siemens</td><td>Fuse EDA AI agent (Mar.), self-verifying agent loops (Jul.)</td><td>No numbered autonomy level; speed-ups quoted per tool</td></tr>
+          <tr><th>Chip</th><td>NVIDIA</td><td>Agent Toolkit expansion (Jul.); its models run inside the Synopsys and Cadence agents</td><td>A GPU design task of eight engineers and ten months now runs overnight</td></tr>
+          <tr><th rowspan="2">Startup</th><td>ChipAgents</td><td>Agents for RTL design and verification; Series A expanded to $134M</td><td>None cited here</td></tr>
+          <tr><td>Ricursive</td><td>Founded by the AlphaChip authors; $300M Series A at a $4B valuation</td><td>One platform from placement through design verification</td></tr>
+          <tr><th>Research</th><td>DeepMind</td><td>AlphaChip reinforcement-learning placement, in production use since 2020</td><td>Layouts in every Google TPU generation since 2020; extended by MediaTek</td></tr>
         </tbody>
       </table>
       </div>
