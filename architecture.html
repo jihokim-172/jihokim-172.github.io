@@ -32,6 +32,7 @@
       <button type="button" class="chip" data-filter="storage" aria-pressed="false">Storage</button>
       <button type="button" class="chip" data-filter="interconnect" aria-pressed="false">Interconnect</button>
       <button type="button" class="chip" data-filter="supercomputer" aria-pressed="false">Supercomputer</button>
+      <button type="button" class="chip" data-filter="hw-auto" aria-pressed="false">HW Auto</button>
     </div>
     <div class="filters sub" data-parent="conferences" role="group" aria-label="Filter Conferences posts" hidden>
       <button type="button" class="chip" data-sub="isca" aria-pressed="false">ISCA</button>
@@ -67,6 +68,44 @@
       하위 구분: Memory 글에는 data-sub="ddr|gddr|lpddr|hbm", Interconnect 글에는 data-sub="basics" 또는 data-sub="real-system" 을 함께 적는다.
       다른 주제에 하위 구분을 만들려면 filters sub 블록을 복사해 data-parent 를 그 주제로 바꾼다.
     -->
+    <article class="post" data-tags="hw-auto" data-date="2026-12-04" id="hw-auto">
+      <header>
+        <h2 class="post-title">HW Auto: AI agents for chip design, as of late 2026</h2>
+        <p class="post-meta">Dec. 4, 2026 · <span class="tag">HW Auto</span></p>
+      </header>
+
+      <p>AI agents for chip design take a goal such as a specification, write RTL, run EDA tools (simulation, formal verification, synthesis), read the results, and iterate. In 2026 the three large EDA vendors, NVIDIA, and several startups all announced such agents. The published results are on bounded tasks such as RTL generation, verification, debug, and placement. No vendor has shown a full chip taken from specification to tape-out without engineers.</p>
+
+      <h3>Who is announcing what</h3>
+      <div class="table-scroll">
+      <table class="spec">
+        <thead>
+          <tr><th>Group</th><th>Organization</th><th>Announced in 2026</th><th>Vendor’s own claim</th></tr>
+        </thead>
+        <tbody>
+          <tr><th rowspan="3">EDA vendors</th><td>Cadence</td><td>ChipStack AI Super Agent for design and verification (Feb.); Computex demo (Jun. 1)</td><td>“Bounded Level 5 in one domain”; the super agent overall at “advanced Level 4”. RTL validation cycles 40× faster</td></tr>
+          <tr><td>Synopsys</td><td>AgentEngineer; spec-to-RTL workflow (Mar. 11); autonomous design verification workflow built with NVIDIA models (Jul.)</td><td>L4 for spec-to-RTL, L5 capabilities for long-horizon agents. Validated RTL 50× faster</td></tr>
+          <tr><td>Siemens EDA</td><td>Fuse EDA AI agent (Mar. 16); self-verifying agent loops (Jul. 26)</td><td>No numbered autonomy level</td></tr>
+          <tr><th>Chip company</th><td>NVIDIA</td><td>Agent Toolkit expansion for engineering software (Jul.); models used inside the Synopsys and Cadence agents</td><td>A GPU design task that took eight engineers ten months now runs overnight</td></tr>
+          <tr><th rowspan="2">Startups</th><td>ChipAgents</td><td>Agents for RTL design and verification; Series A expanded to $134M</td><td>—</td></tr>
+          <tr><td>Ricursive Intelligence</td><td>Founded by the AlphaChip authors; $300M Series A at a $4B valuation after a $35M seed</td><td>Platform to cover placement through design verification</td></tr>
+          <tr><th>Research</th><td>Google DeepMind</td><td>AlphaChip (reinforcement-learning placement), in use since 2020</td><td>Layouts used in every Google TPU generation since 2020 and in Axion; extended by MediaTek</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>How far along it is</h3>
+      <ul>
+        <li><b>Autonomy levels are vendor-defined.</b> Cadence and Synopsys each use their own Level 1–5 ladder, and both now claim Level 4 to Level 5 on specific workflows. The ladders are not a shared standard.</li>
+        <li><b>Speed-ups are self-reported.</b> The 40× and 50× figures come from the vendors or their customers, and many carry “up to” or “early evaluation” qualifiers. No independent benchmark of these products has been published.</li>
+        <li><b>Academic framing.</b> A survey of the field labels pre-agent “AI for EDA” as L2 and describes a shift toward “Agentic EDA” at L3 as emerging.</li>
+        <li><b>Humans still own the whole chip.</b> NVIDIA, which reports the overnight result above, also says it is still a long way from AI designing chips without human input.</li>
+      </ul>
+
+      <p class="source">All performance and autonomy figures are the companies’ own statements as reported in the sources.<br>
+      Source: <a href="https://www.tomshardware.com/tech-industry/semiconductors/the-state-of-agentic-ai-in-chip-design-tools-in-2026-cadence-synopsys-and-siemens-all-pitch-autonomous-engineers" target="_blank" rel="noopener">Tom’s Hardware, Sep. 30, 2026</a>; <a href="https://www.nextplatform.com/hpc/2026/07/27/nvidia-accelerates-chip-engineering-with-ai-agents/5279125" target="_blank" rel="noopener">The Next Platform, Jul. 27, 2026</a>; <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-says-ai-cuts-10-month-eight-engineer-gpu-design-task-to-overnight-job-company-is-still-a-long-way-from-ai-designing-chips-without-human-input" target="_blank" rel="noopener">Tom’s Hardware on NVIDIA</a>; <a href="https://techcrunch.com/2026/02/16/how-ricursive-intelligence-raised-335m-at-a-4b-valuation-in-4-months" target="_blank" rel="noopener">TechCrunch, Feb. 16, 2026</a>; <a href="https://hpcwire.com/off-the-wire/chipagents-expands-series-a-funding-to-134m-as-demand-grows-for-agentic-ai-in-semiconductor-design/" target="_blank" rel="noopener">HPCwire on ChipAgents</a>; <a href="https://deepmind.google/discover/blog/how-alphachip-transformed-computer-chip-design" target="_blank" rel="noopener">Google DeepMind, Sep. 26, 2024</a>; <a href="https://arxiv.org/abs/2512.23189" target="_blank" rel="noopener">The Dawn of Agentic EDA (arXiv:2512.23189)</a>.</p>
+    </article>
+
     <article class="post" data-tags="storage" data-sub="ssd" data-date="2026-12-03" id="networked-ssd-review">
       <header>
         <h2 class="post-title">Reviewing Networked SSD: learning from the limitations</h2>
