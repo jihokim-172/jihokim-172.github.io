@@ -119,5 +119,19 @@
       "Computed-permutation trellis coding (CPTC) supports 1-6 bit data types; 98% effective precision at 4 bits",
       "Available in the second half of 2027"
     ]
+  },
+  {
+    "date": "2026-12-04",
+    "topic": "Processor",
+    "title": "TSMC commits another $100 billion to its Arizona campus at a wafer fab groundbreaking, bringing its stated U.S. total to $265 billion",
+    "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips",
+    "source": "TechCrunch"
+  },
+  {
+    "date": "2026-12-04",
+    "topic": "Storage",
+    "title": "Solidigm, SK hynix's U.S. subsidiary, drops its planned upstate New York NAND factory, Reuters reports; governor's office confirms",
+    "url": "https://cnbc.com/2026/12/04/sk-hynix-drops-45-billion-factory-plan-in-upstate-new-york.html",
+    "source": "CNBC (Reuters)"
   }
 ]
