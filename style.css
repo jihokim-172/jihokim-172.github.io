@@ -388,6 +388,7 @@ footer {
 /* Home: small photo row under News (up to three) */
 .home-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0 8px; }
 .home-photos figure { margin: 0; }
+.home-photos.right figure { grid-column: 3; }
 .home-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
 
 /* Four-column summary table: narrow label columns, two equal text columns */
