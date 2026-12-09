@@ -40,6 +40,7 @@
       <button type="button" class="chip" data-sub="hpca" aria-pressed="false">HPCA</button>
     </div>
     <div class="filters sub" data-parent="memory" role="group" aria-label="Filter Memory posts" hidden>
+      <button type="button" class="chip" data-sub="mem-product" aria-pressed="false">Product</button>
       <button type="button" class="chip" data-sub="ddr" aria-pressed="false">DDR</button>
       <button type="button" class="chip" data-sub="gddr" aria-pressed="false">GDDR</button>
       <button type="button" class="chip" data-sub="lpddr" aria-pressed="false">LPDDR</button>
@@ -66,7 +67,7 @@
       글마다 data-date="YYYY-MM-DD" 를 적는다. 화면은 이 날짜의 최신순으로 자동 정렬된다 (표를 고친 날은 이 값도 바꾼다).
       같은 계열 안에서 세대별로 글을 나눌 때는 data-gen="5" 처럼 세대 숫자를 적는다 (DDR5 = 5, HBM3E = 3.5).
       하위 구분을 고른 화면은 세대가 높은 글이 위, 세대가 같으면 최신순이다. All 과 주제 화면은 최신순이다.
-      하위 구분: Memory 글에는 data-sub="ddr|gddr|lpddr|hbm", Storage 글에는 data-sub="ssd-product|ssd-research|controller|nand" (제품 스펙·출시는 ssd-product, 논문·연구 리뷰는 ssd-research), Interconnect 글에는 data-sub="basics" 또는 data-sub="real-system" 을 함께 적는다.
+      하위 구분: Memory 글에는 data-sub="mem-product|ddr|gddr|lpddr|hbm" (연도별 제품·사건 정리는 mem-product), Storage 글에는 data-sub="ssd-product|ssd-research|controller|nand" (제품 스펙·출시는 ssd-product, 논문·연구 리뷰는 ssd-research), Interconnect 글에는 data-sub="basics" 또는 data-sub="real-system" 을 함께 적는다.
       다른 주제에 하위 구분을 만들려면 filters sub 블록을 복사해 data-parent 를 그 주제로 바꾼다.
     -->
     <article class="post" data-tags="hw-auto" data-date="2026-12-04" id="hw-auto">
@@ -160,6 +161,26 @@
         <li><b>The capacity record belongs to QLC.</b> The 245 TB drive ships in U.2 and E3.L, the larger form factors.</li>
         <li><b>Liquid cooling is part of the product.</b> Both PCIe 6.0 drives are offered for liquid-cooled servers.</li>
       </ul>
+
+      <h3>Form factors</h3>
+      <figure class="fig">
+<svg class="chart" viewBox="0 0 640 330" role="img" aria-label="Outlines of four SSD form factors drawn to the same scale: E1.S 31.5 by 111.49 mm, E3.S 76 by 112.75 mm, E3.L 76 by 142.2 mm, and U.2 69.85 by 100.45 mm.">
+<text class="ptitle" x="8" y="16">Form factors, same scale</text>
+<rect class="m" x="30.0" y="87.6" width="48.8" height="172.8" rx="3"><title>E1.S: 31.5 × 111.49 mm</title></rect>
+<text class="val" x="54.4" y="278.4" text-anchor="middle">E1.S</text>
+<text x="54.4" y="293.4" text-anchor="middle">31.5 × 111.49 mm</text>
+<rect class="m" x="118.8" y="85.6" width="117.8" height="174.8" rx="3"><title>E3.S: 76 × 112.75 mm</title></rect>
+<text class="val" x="177.7" y="278.4" text-anchor="middle">E3.S</text>
+<text x="177.7" y="293.4" text-anchor="middle">76 × 112.75 mm</text>
+<rect class="m" x="276.6" y="40.0" width="117.8" height="220.4" rx="3"><title>E3.L: 76 × 142.2 mm</title></rect>
+<text class="val" x="335.5" y="278.4" text-anchor="middle">E3.L</text>
+<text x="335.5" y="293.4" text-anchor="middle">76 × 142.2 mm</text>
+<rect class="m" x="434.4" y="104.7" width="108.3" height="155.7" rx="3"><title>U.2 (2.5-inch): 69.85 × 100.45 mm</title></rect>
+<text class="val" x="488.6" y="278.4" text-anchor="middle">U.2 (2.5-inch)</text>
+<text x="488.6" y="293.4" text-anchor="middle">69.85 × 100.45 mm</text>
+</svg>
+        <figcaption>Width × length, drawn to one scale. The PCIe 6.0 drives ship in E1.S and E3.S; the 245 TB drive uses the longer E3.L and U.2. Dimensions from SNIA SFF-TA-1006, SFF-TA-1008, and SFF-8201.</figcaption>
+      </figure>
 
       <h3>2026: announced, sampling</h3>
       <div class="table-scroll">
@@ -424,6 +445,115 @@
 
       <p class="source"><sup>†</sup> Derived from the listed figures: interface bandwidth ÷ write throughput per chip.<br>
       Source: ISSCC NAND Flash chip papers, 2008–2026. Points through 2021 follow the data set used for Figure 1 of <a href="https://doi.org/10.1109/MICRO56248.2022.00038" target="_blank" rel="noopener">Networked SSD</a>.</p>
+    </article>
+
+    <article class="post" data-tags="memory" data-sub="mem-product" data-date="2026-12-09" id="memory-product">
+      <header>
+        <h2 class="post-title">Memory products and events</h2>
+        <p class="post-meta">Last updated Dec. 9, 2026 · <span class="tag">Memory</span></p>
+      </header>
+
+      <p>What happened in memory, by year: product launches, samples, standards, and market events across HBM, DDR, LPDDR, and GDDR.</p>
+
+      <h3>2026</h3>
+      <figure class="fig">
+<svg class="chart" viewBox="0 0 640 392" role="img" aria-label="Timeline of 2026 memory events by category: HBM4 shipments from February, HBM4E samples in June, a 256 GB DDR5 module in May, LPDDR6 in March and April, a GDDR7 paper in February, and the CXMT listing in July.">
+<text class="ptitle" x="8" y="16">Memory in 2026</text>
+<line class="grid" x1="70.0" y1="36" x2="70.0" y2="358"/>
+<text x="93.2" y="376" text-anchor="middle">Jan</text>
+<line class="grid" x1="116.3" y1="36" x2="116.3" y2="358"/>
+<text x="139.5" y="376" text-anchor="middle">Feb</text>
+<line class="grid" x1="162.7" y1="36" x2="162.7" y2="358"/>
+<text x="185.8" y="376" text-anchor="middle">Mar</text>
+<line class="grid" x1="209.0" y1="36" x2="209.0" y2="358"/>
+<text x="232.2" y="376" text-anchor="middle">Apr</text>
+<line class="grid" x1="255.3" y1="36" x2="255.3" y2="358"/>
+<text x="278.5" y="376" text-anchor="middle">May</text>
+<line class="grid" x1="301.7" y1="36" x2="301.7" y2="358"/>
+<text x="324.8" y="376" text-anchor="middle">Jun</text>
+<line class="grid" x1="348.0" y1="36" x2="348.0" y2="358"/>
+<text x="371.2" y="376" text-anchor="middle">Jul</text>
+<line class="grid" x1="394.3" y1="36" x2="394.3" y2="358"/>
+<text x="417.5" y="376" text-anchor="middle">Aug</text>
+<line class="grid" x1="440.7" y1="36" x2="440.7" y2="358"/>
+<text x="463.8" y="376" text-anchor="middle">Sep</text>
+<line class="grid" x1="487.0" y1="36" x2="487.0" y2="358"/>
+<text x="510.2" y="376" text-anchor="middle">Oct</text>
+<line class="grid" x1="533.3" y1="36" x2="533.3" y2="358"/>
+<text x="556.5" y="376" text-anchor="middle">Nov</text>
+<line class="grid" x1="579.7" y1="36" x2="579.7" y2="358"/>
+<text x="602.8" y="376" text-anchor="middle">Dec</text>
+<line class="grid" x1="626" y1="36" x2="626" y2="358"/>
+<line class="grid" x1="70" y1="79.0" x2="626" y2="79.0"/>
+<text class="val" x="60" y="83.0" text-anchor="end">HBM</text>
+<circle class="pt" cx="133.0" cy="79.0" r="4"><title>Feb 12: Samsung HBM4</title></circle>
+<text x="133.0" y="69.0" text-anchor="middle">Samsung HBM4</text>
+<circle class="pt" cx="185.5" cy="79.0" r="4"><title>Mar 16: Micron HBM4</title></circle>
+<text x="185.5" y="98.0" text-anchor="middle">Micron HBM4</text>
+<circle class="pt" cx="301.7" cy="79.0" r="4"><title>Jun 1: Samsung HBM4E samples</title></circle>
+<text x="301.7" y="69.0" text-anchor="middle">Samsung HBM4E samples</text>
+<circle class="pt" cx="390.5" cy="79.0" r="4"><title>Jul 29: SK hynix HBM4 (since Q2)</title></circle>
+<text x="390.5" y="98.0" text-anchor="middle">SK hynix HBM4 (since Q2)</text>
+<line class="grid" x1="70" y1="141.0" x2="626" y2="141.0"/>
+<text class="val" x="60" y="145.0" text-anchor="end">DDR</text>
+<circle class="pt" cx="272.0" cy="141.0" r="4"><title>May 12: Micron 256 GB DDR5 RDIMM samples</title></circle>
+<text x="272.0" y="131.0" text-anchor="middle">Micron 256 GB DDR5 RDIMM samples</text>
+<line class="grid" x1="70" y1="203.0" x2="626" y2="203.0"/>
+<text class="val" x="60" y="207.0" text-anchor="end">LPDDR</text>
+<circle class="pt" cx="183.9" cy="203.0" r="4"><title>Mar 15: SK hynix LPDDR6 on 1c</title></circle>
+<text x="183.9" y="193.0" text-anchor="middle">SK hynix LPDDR6 on 1c</text>
+<circle class="pt" cx="243.9" cy="203.0" r="4"><title>Apr 24: JEDEC: LPDDR6 update, SOCAMM2</title></circle>
+<text x="243.9" y="222.0" text-anchor="middle">JEDEC: LPDDR6 update, SOCAMM2</text>
+<line class="grid" x1="70" y1="265.0" x2="626" y2="265.0"/>
+<text class="val" x="60" y="269.0" text-anchor="end">GDDR</text>
+<circle class="pt" cx="140.6" cy="265.0" r="4"><title>Feb 17: SK hynix 24 Gb GDDR7 paper, 48 Gb/s</title></circle>
+<text x="170.0" y="255.0" text-anchor="middle">SK hynix 24 Gb GDDR7 paper, 48 Gb/s</text>
+<line class="grid" x1="70" y1="327.0" x2="626" y2="327.0"/>
+<text class="val" x="60" y="331.0" text-anchor="end">Market</text>
+<circle class="pt" cx="312.3" cy="327.0" r="4"><title>Jun 8: US lists CXMT (1260H)</title></circle>
+<text x="312.3" y="317.0" text-anchor="middle">US lists CXMT (1260H)</text>
+<circle class="pt" cx="387.5" cy="327.0" r="4"><title>Jul 27: CXMT IPO, 57.92B yuan</title></circle>
+<text x="387.5" y="346.0" text-anchor="middle">CXMT IPO, 57.92B yuan</text>
+</svg>
+        <figcaption>Events placed at their announcement date. HBM4 moved from first shipments in February to all three suppliers shipping by mid-year, and HBM4E samples followed in June.</figcaption>
+      </figure>
+
+      <div class="table-scroll">
+      <table class="spec reading">
+        <thead>
+          <tr><th>Area</th><th>What happened</th><th>Date</th><th>Who</th></tr>
+        </thead>
+        <tbody>
+          <tr><th rowspan="4">HBM</th><td>HBM4 in mass production with commercial shipments; 11.7 Gb/s per pin, up to 3.3 TB/s per stack.</td><td>Feb. 12</td><td>Samsung</td></tr>
+          <tr><td>Volume shipment of 36 GB 12-high HBM4 for NVIDIA Vera Rubin; over 11 Gb/s per pin, over 2.8 TB/s.</td><td>Mar. 16</td><td>Micron</td></tr>
+          <tr><td>First 12-layer HBM4E samples; 14 Gb/s per pin, up to 3.6 TB/s, 48 GB per stack.</td><td>Jun. 1</td><td>Samsung</td></tr>
+          <tr><td>Second-quarter results state that mass shipments of HBM4 began in the quarter.</td><td>Jul. 29</td><td>SK hynix</td></tr>
+          <tr><th rowspan="1">DDR</th><td>256 GB DDR5 RDIMM sampled; 1-gamma DRAM, 3DS with TSV, up to 9,200 MT/s; 11.1 W against 19.4 W for two 128 GB modules.</td><td>May 12</td><td>Micron</td></tr>
+          <tr><th rowspan="2">LPDDR</th><td>LPDDR6 on the 1c process announced, up to 10.7 Gb/s; shipments targeted for the second half.</td><td>Mar.</td><td>SK hynix</td></tr>
+          <tr><td>Next LPDDR6 revision previewed (x12 and x6 sub-channel modes, density to 512 GB); LPDDR6-based SOCAMM2 standard in development.</td><td>Apr. 24</td><td>JEDEC</td></tr>
+          <tr><th rowspan="1">GDDR</th><td>ISSCC 2026 paper on a 24 Gb GDDR7 device at 48 Gb/s.</td><td>Feb.</td><td>SK hynix</td></tr>
+          <tr><th rowspan="2">Market</th><td>CXMT placed on the Department of Defense Section 1260H list.</td><td>Jun. 8</td><td>United States</td></tr>
+          <tr><td>Listed on the Shanghai STAR Market; raised 57.92 billion yuan at 8.66 yuan per share and closed about 466% higher.</td><td>Jul. 27</td><td>CXMT</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <ul class="takeaways">
+        <li><b>All three suppliers shipped HBM4 within about five months.</b> Samsung in February, Micron in March, SK hynix in the second quarter.</li>
+        <li><b>HBM4E samples arrived the same year.</b> Samsung’s June samples raise the pin rate from 11.7 to 14 Gb/s and the stack bandwidth from 3.3 to 3.6 TB/s.</li>
+        <li><b>Server DDR5 doubled its largest module.</b> One 256 GB module draws 11.1 W, against 19.4 W for two 128 GB modules.</li>
+        <li><b>LPDDR6 is moving toward servers.</b> JEDEC is developing an LPDDR6-based SOCAMM2 module standard.</li>
+      </ul>
+
+      <h3>Change log</h3>
+      <table class="spec">
+        <tbody>
+          <tr><th>Dec. 9, 2026</th><td>Sheet created with the 2026 events.</td></tr>
+        </tbody>
+      </table>
+
+      <p class="source">Figures are the companies’ own. The Samsung and SK hynix HBM4 dates are taken from a third-party summary of their announcements.<br>
+      Source: HBM4, <a href="https://codema.ai/articles/hbm4-race-sk-hynix-samsung-micron.html" target="_blank" rel="noopener">Codema, Oct. 22, 2026</a> and <a href="https://finance.yahoo.com/markets/stocks/articles/micron-technology-mu-announces-starting-154304579.html" target="_blank" rel="noopener">Yahoo Finance, Mar. 20, 2026</a>; HBM4E, <a href="https://evertiq.com/news/2026-06-01-samsung-electronics-begins-shipment-of-hbm4e-samples" target="_blank" rel="noopener">Evertiq, Jun. 1, 2026</a>; DDR5, <a href="https://investors.micron.com/news/press-release/2026/Micron-Redefines-AI-Performance-With-Sampling-of-256GB-DDR5-Server-Module/default.aspx" target="_blank" rel="noopener">Micron, May 12, 2026</a>; LPDDR6 and SOCAMM2, <a href="https://www.trendforce.com/news/2026/04/24/news-jedec-previews-lpddr6-enhancements-develops-socamm2-standard-for-ai-memory/" target="_blank" rel="noopener">TrendForce, Apr. 24, 2026</a>; GDDR7, <a href="https://www.techpowerup.com/343365/sk-hynix-to-showcase-48-gb-s-24-gb-gddr7-memory-at-isscc-2026" target="_blank" rel="noopener">TechPowerUp</a>; CXMT, <a href="https://finance.yahoo.com/markets/stocks/articles/chinese-chipmaker-cxmt-surges-465-105612062.html" target="_blank" rel="noopener">Yahoo Finance, Jul. 28, 2026</a> and <a href="https://www.techtimes.com/articles/321667/20260727/cxmt-debuts-489b-dod-ban-three-year-hbm-deficit-trail-pop.htm" target="_blank" rel="noopener">TechTimes, Jul. 27, 2026</a>.</p>
     </article>
 
     <article class="post" data-tags="memory" data-sub="hbm" data-gen="4" data-date="2026-12-03" id="hbm">
