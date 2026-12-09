@@ -133,5 +133,46 @@
     "title": "Solidigm, SK hynix's U.S. subsidiary, drops its planned upstate New York NAND factory, Reuters reports; governor's office confirms",
     "url": "https://cnbc.com/2026/12/04/sk-hynix-drops-45-billion-factory-plan-in-upstate-new-york.html",
     "source": "CNBC (Reuters)"
+  },
+  {
+    "date": "2026-12-08",
+    "topic": "Interconnect",
+    "title": "Marvell begins selling its own complete active electrical cables at 800G and 1.6T, built by Tier 1 manufacturing partners",
+    "url": "https://www.servethehome.com/marvell-is-now-selling-its-own-active-electrical-cables/",
+    "source": "ServeTheHome",
+    "note": [
+      "800G and 1.6T AECs with Marvell Alaska A PAM4 DSPs at each end, about 15 W each",
+      "1.6T on 30 AWG wire reaches up to 6 m with the ~2 W Active Link Extension equalizer, about 4 m without"
+    ]
+  },
+  {
+    "date": "2026-12-08",
+    "topic": "Storage",
+    "title": "Western Digital introduces TrackFlex, letting one HDD switch between CMR and UltraSMR modes for up to 25% more capacity",
+    "url": "https://blog.westerndigital.com/trackflex-cmr-ultrasmr",
+    "source": "Western Digital",
+    "note": [
+      "Up to 25% more usable capacity in UltraSMR mode versus CMR",
+      "Drives ship at full UltraSMR capacity; one standard command switches between modes",
+      "Starts on current ePMR platforms, to carry forward to HAMR"
+    ]
+  },
+  {
+    "date": "2026-12-08",
+    "topic": "Processor",
+    "title": "Berkeley photonic AI chip startup Ceres announces a $65 million Series A led by Maverick Silicon, with Sequoia and Micron joining",
+    "url": "https://ceres.cc/news/ceres-emerges-from-stealth",
+    "source": "Ceres",
+    "note": [
+      "About: Silicon photonic matrix-compute chips for AI inference — Berkeley, California, founded 2025 by UC Berkeley and MIT photonics researchers",
+      "Built around a 256x256 photonic matrix processor"
+    ]
+  },
+  {
+    "date": "2026-12-08",
+    "topic": "HW Auto",
+    "title": "AssertLLM-Agent paper reports an agentic formal verification flow reaching a 100% FPV pass rate across 20 RTL designs",
+    "url": "https://arxiv.org/abs/2612.12814",
+    "source": "arXiv"
   }
 ]
