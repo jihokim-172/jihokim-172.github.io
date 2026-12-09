@@ -53,6 +53,7 @@
       <button type="button" class="chip" data-sub="nand" aria-pressed="false">NAND Flash</button>
     </div>
     <div class="filters sub" data-parent="interconnect" role="group" aria-label="Filter Interconnect posts" hidden>
+      <button type="button" class="chip" data-sub="net-product" aria-pressed="false">Product</button>
       <button type="button" class="chip" data-sub="basics" aria-pressed="false">Basics</button>
       <button type="button" class="chip" data-sub="real-system" aria-pressed="false">Real system</button>
     </div>
@@ -722,6 +723,126 @@
       <p class="source"><sup>†</sup> Derived from the listed figures: channels × DQ per channel, total DQ × data rate ÷ 8 (and its inverse), and core die density × stack height.<br>
       <sup>‡</sup> From the HBM3E comparison column of the Samsung HBM4 paper; the SK hynix HBM3E paper does not state a process.<br>
       Source: HBM3, <a href="https://doi.org/10.1109/JSSC.2022.3193354" target="_blank" rel="noopener">Park et al., JSSC 2023</a> (SK hynix), whose Table I also gives the HBM1–HBM2E figures; HBM3 at 8.0 Gb/s and 1,024 GB/s, <a href="https://doi.org/10.1109/JSSC.2022.3232096" target="_blank" rel="noopener">Ryu et al., JSSC 2023</a> (Samsung); HBM3E, <a href="https://doi.org/10.1109/ISSCC49657.2024.10454440" target="_blank" rel="noopener">Lee et al., ISSCC 2024</a> (SK hynix); HBM4, <a href="https://doi.org/10.1109/ISSCC49663.2026.11409139" target="_blank" rel="noopener">Joo et al., ISSCC 2026</a> (Samsung). HBM1, <a href="https://doi.org/10.1109/ISSCC.2014.6757501" target="_blank" rel="noopener">Lee et al., ISSCC 2014</a> and <a href="https://doi.org/10.1109/JSSC.2014.2360379" target="_blank" rel="noopener">JSSC 2015</a> (SK hynix); HBM2, <a href="https://doi.org/10.1109/ISSCC.2016.7418035" target="_blank" rel="noopener">Lee et al., ISSCC 2016</a> and <a href="https://doi.org/10.1109/ISSCC.2018.8310257" target="_blank" rel="noopener">Cho et al., ISSCC 2018</a> (SK hynix), <a href="https://doi.org/10.1109/JSSC.2016.2602221" target="_blank" rel="noopener">Sohn et al., JSSC 2017</a> (Samsung); HBM2E, <a href="https://doi.org/10.1109/ISSCC19947.2020.9063110" target="_blank" rel="noopener">Oh et al., ISSCC 2020</a> and <a href="https://doi.org/10.1109/JSSC.2020.3027360" target="_blank" rel="noopener">Chun et al., JSSC 2021</a> (Samsung), <a href="https://doi.org/10.1109/ISSCC19947.2020.9062977" target="_blank" rel="noopener">Lee et al., ISSCC 2020</a> (SK hynix). Standards: <a href="https://www.jedec.org/" target="_blank" rel="noopener">JEDEC JESD238B.01</a> (HBM3) and JESD270-4A (HBM4).</p>
+    </article>
+
+    <article class="post" data-tags="interconnect" data-sub="net-product" data-date="2026-12-10" id="interconnect-product">
+      <header>
+        <h2 class="post-title">Interconnect products</h2>
+        <p class="post-meta">Last updated Dec. 10, 2026 · <span class="tag">Interconnect</span></p>
+      </header>
+
+      <p>Data-center networking products by year, from the card in the server to the chip inside the switch: NICs, DPUs, switch systems, and switch chips.</p>
+
+      <h3>2026</h3>
+      <figure class="fig">
+<svg class="chart" viewBox="0 0 640 250" role="img" aria-label="Where each 2026 product sits: NICs and DPUs at 800 Gb/s per port attach the server to a switch system with 64 ports of 1.6T, built on a 102.4 Tb/s switch chip.">
+<text class="ptitle" x="8" y="16">Where each product sits</text>
+<rect class="m" x="20" y="44" width="135" height="170" rx="6"/>
+<text class="val" x="87" y="66" text-anchor="middle">Server</text>
+<text x="87" y="84" text-anchor="middle">GPU or CPU node</text>
+<line class="grid" x1="32" y1="96" x2="143" y2="96"/>
+<text x="87" y="120" text-anchor="middle">PCIe 6.0 slot</text>
+<rect class="m" x="175" y="44" width="135" height="170" rx="6"/>
+<text class="val" x="242" y="66" text-anchor="middle">NIC / DPU</text>
+<text x="242" y="84" text-anchor="middle">800 Gb/s per port</text>
+<line class="grid" x1="187" y1="96" x2="298" y2="96"/>
+<text x="242" y="120" text-anchor="middle">ConnectX-9</text>
+<text x="242" y="140" text-anchor="middle">BlueField-4</text>
+<text x="242" y="160" text-anchor="middle">Vulcano</text>
+<rect class="m" x="330" y="44" width="135" height="170" rx="6"/>
+<text class="val" x="397" y="66" text-anchor="middle">Switch system</text>
+<text x="397" y="84" text-anchor="middle">64 × 1.6T</text>
+<line class="grid" x1="342" y1="96" x2="453" y2="96"/>
+<text x="397" y="120" text-anchor="middle">Arista 7060XE7</text>
+<text x="397" y="140" text-anchor="middle">Cisco N9364F-SG3</text>
+<rect class="m" x="485" y="44" width="135" height="170" rx="6"/>
+<text class="val" x="552" y="66" text-anchor="middle">Switch chip</text>
+<text x="552" y="84" text-anchor="middle">102.4 Tb/s</text>
+<line class="grid" x1="497" y1="96" x2="608" y2="96"/>
+<text x="552" y="120" text-anchor="middle">Tomahawk 6</text>
+<text x="552" y="140" text-anchor="middle">Silicon One G300</text>
+<text x="552" y="160" text-anchor="middle">Spectrum-6</text>
+<line class="mark" x1="155" y1="129" x2="175" y2="129"/>
+<line class="mark" x1="310" y1="129" x2="330" y2="129"/>
+<line class="mark" x1="465" y1="129" x2="485" y2="129"/>
+<text x="165" y="236" text-anchor="middle">PCIe 6.0</text>
+<text x="320" y="236" text-anchor="middle">800G / 1.6T link</text>
+<text x="475" y="236" text-anchor="middle">inside</text>
+</svg>
+        <figcaption>The 2026 generation lines up on three numbers: 800 Gb/s per NIC port, 1.6T per switch port, and 102.4 Tb/s per switch chip. The host side moves to PCIe 6.0 at the same time.</figcaption>
+      </figure>
+
+      <h3>Switch chips</h3>
+      <div class="table-scroll">
+      <table class="spec prod">
+        <thead>
+          <tr><th></th><th>Broadcom Tomahawk 6</th><th>Cisco Silicon One G300</th><th>NVIDIA Spectrum-6</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Date</th><td>Mar. 12, 2026</td><td>Feb. 10, 2026</td><td>Aug. 12, 2026</td></tr>
+          <tr><th>Status</th><td>Shipping in production volume</td><td>Announced; to ship in 2026</td><td>Co-packaged optics switches in production and shipping</td></tr>
+          <tr><th>Switching capacity</th><td><b>102.4 Tb/s</b></td><td><b>102.4 Tb/s</b></td><td><b>102.4 Tb/s</b></td></tr>
+          <tr><th>Optics</th><td>Pluggable; a co-packaged version (Davisson) announced in 2025</td><td>1.6T OSFP pluggable, 800G linear pluggable (LPO)</td><td><b>Co-packaged</b>; optical engine in the switch package, on TSMC COUPE</td></tr>
+          <tr><th>Stated features</th><td>Pending</td><td>Programmable after deployment; fully shared packet buffer</td><td>Vendor figure: up to 5× lower power than pluggable optics</td></tr>
+          <tr><th>Process, SerDes</th><td>Pending</td><td>Pending</td><td>Pending</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Switch systems</h3>
+      <div class="table-scroll">
+      <table class="spec cmp">
+        <thead>
+          <tr><th></th><th>Arista 7060XE7</th><th>Cisco N9000 / 8000 with G300</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Date</th><td>Jun. 9, 2026</td><td>Feb. 10, 2026</td></tr>
+          <tr><th>Status</th><td>64PS in the fourth quarter of 2026; 64PRS and 128PE in early 2027</td><td>To ship in 2026</td></tr>
+          <tr><th>Switch chip</th><td>Broadcom Tomahawk 6</td><td>Cisco Silicon One G300</td></tr>
+          <tr><th>Ports</th><td>64PS and 64PRS: <b>64 × 1.6T</b>; 128PE: 128 × 800G</td><td>N9364F-SG3: 64 ports of 800G or 1.6T</td></tr>
+          <tr><th>Form factor</th><td>64PS: 4RU</td><td>Fixed and modular</td></tr>
+          <tr><th>Cooling</th><td>64PS and 128PE: air; 64PRS: air or liquid</td><td>Air, or 100% liquid for the 102.4T systems</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>NICs and DPUs</h3>
+      <div class="table-scroll">
+      <table class="spec prod">
+        <thead>
+          <tr><th></th><th>NVIDIA ConnectX-9 SuperNIC</th><th>NVIDIA BlueField-4</th><th>AMD Pensando Vulcano</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Type</th><td>NIC</td><td>DPU</td><td>NIC</td></tr>
+          <tr><th>Date</th><td>2026</td><td>Announced Oct. 2025</td><td>2026, with the Helios rack</td></tr>
+          <tr><th>Status</th><td>800G OSFP card listed as mass production</td><td>Early availability in 2026 with Vera Rubin</td><td>Shipment not confirmed in the sources read</td></tr>
+          <tr><th>Port speed</th><td><b>800 Gb/s</b> per port, InfiniBand and Ethernet</td><td>800 Gb/s, through ConnectX-9</td><td>800 Gb/s; three NICs per GPU, 2.4 Tb/s</td></tr>
+          <tr><th>Host interface</th><td><b>PCIe 6.0</b>, up to 48 lanes</td><td>PCIe 6.0 ×16</td><td>PCIe 6.0</td></tr>
+          <tr><th>Chips on the card</th><td>ConnectX-9</td><td>64-core Arm CPU, ConnectX-9, 128 GB LPDDR5; 126 billion transistors</td><td>Programmable Pensando NIC silicon</td></tr>
+          <tr><th>Form factor</th><td>PCIe HHHL card; 1 × OSFP224 or 2 × QSFP112</td><td>Pending</td><td>Pending</td></tr>
+          <tr><th>Protocols</th><td>InfiniBand, Ethernet</td><td>Ethernet</td><td>Ultra Ethernet (UEC)</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <ul class="takeaways">
+        <li><b>Three vendors reached 102.4 Tb/s in one year.</b> Broadcom shipped in volume in March; Cisco and NVIDIA announced or shipped chips of the same capacity.</li>
+        <li><b>1.6T ports arrive with the 102.4 Tb/s chips.</b> A 64-port 1.6T system uses the full capacity of one chip (64 × 1.6T = 102.4 Tb/s).<sup>†</sup></li>
+        <li><b>Optics split three ways.</b> Pluggable modules, linear pluggable optics, and co-packaged optics are all in 2026 products.</li>
+        <li><b>NICs move to 800 Gb/s and PCIe 6.0 together.</b> ConnectX-9, BlueField-4, and Vulcano all pair an 800 Gb/s port with a PCIe 6.0 host interface.</li>
+        <li><b>Liquid cooling reaches the switch.</b> Arista and Cisco both list liquid-cooled versions of their 102.4 Tb/s systems.</li>
+      </ul>
+
+      <h3>Change log</h3>
+      <table class="spec">
+        <tbody>
+          <tr><th>Dec. 10, 2026</th><td>Sheet created with the 2026 products.</td></tr>
+        </tbody>
+      </table>
+
+      <p class="source"><sup>†</sup> Derived from the listed figures.<br>
+      Figures are the vendors’ own. “Pending” marks a value not stated in the sources read.<br>
+      Source: Tomahawk 6, <a href="https://investors.broadcom.com/news-releases/news-release-details/broadcom-now-shipping-worlds-first-1024-tbps-switch-production" target="_blank" rel="noopener">Broadcom, Mar. 12, 2026</a>; Silicon One G300 and Cisco systems, <a href="https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m02/cisco-announces-new-silicon-one-g300.html" target="_blank" rel="noopener">Cisco, Feb. 10, 2026</a>; Spectrum-6, <a href="https://www.techtimes.com/articles/324160/20260812/nvidia-ships-co-packaged-optics-switch-ecosystem-testing-gap-widens.htm" target="_blank" rel="noopener">TechTimes, Aug. 12, 2026</a>; Arista 7060XE7, <a href="https://www.sdxcentral.com/news/arista-networks-joins-the-16t-race-with-ai-centric-switch-platform/" target="_blank" rel="noopener">SDxCentral, Jun. 9, 2026</a>; ConnectX-9, <a href="https://docs.nvidia.com/networking/display/connectx9supernic/introduction" target="_blank" rel="noopener">NVIDIA ConnectX-9 user manual</a>; BlueField-4, <a href="https://blogs.nvidia.com/blog/bluefield-4-ai-factory/" target="_blank" rel="noopener">NVIDIA blog</a> and <a href="https://www.servethehome.com/nvidia-bluefield-4-with-64-arm-cores-and-800g-networking-announced-for-2026/" target="_blank" rel="noopener">ServeTheHome, Oct. 28, 2025</a>; Vulcano, <a href="https://www.servethehome.com/amd-vulcano-800g-nic-coming-as-amd-outlines-its-ualink-and-uec-scale-plans/" target="_blank" rel="noopener">ServeTheHome</a>.</p>
     </article>
 
     <article class="post" data-tags="supercomputer" data-sub="top500 korea" data-date="2026-11-28">
