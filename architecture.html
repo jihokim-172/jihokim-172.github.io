@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Computer Architecture — Jiho Kim’s something new</title>
   <meta name="description" content="Notes, analyses, and materials on computer architecture by Jiho Kim.">
-  <link rel="stylesheet" href="style.css?v=25">
+  <link rel="stylesheet" href="style.css?v=26">
 </head>
 <body>
   <header class="site-header">
@@ -112,6 +112,86 @@
 
       <p class="source">All performance and autonomy figures are the companies’ own statements as reported in the sources.<br>
       Source: <a href="https://www.tomshardware.com/tech-industry/semiconductors/the-state-of-agentic-ai-in-chip-design-tools-in-2026-cadence-synopsys-and-siemens-all-pitch-autonomous-engineers" target="_blank" rel="noopener">Tom’s Hardware, Sep. 30, 2026</a>; <a href="https://www.nextplatform.com/hpc/2026/07/27/nvidia-accelerates-chip-engineering-with-ai-agents/5279125" target="_blank" rel="noopener">The Next Platform, Jul. 27, 2026</a>; <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-says-ai-cuts-10-month-eight-engineer-gpu-design-task-to-overnight-job-company-is-still-a-long-way-from-ai-designing-chips-without-human-input" target="_blank" rel="noopener">Tom’s Hardware on NVIDIA</a>; <a href="https://techcrunch.com/2026/02/16/how-ricursive-intelligence-raised-335m-at-a-4b-valuation-in-4-months" target="_blank" rel="noopener">TechCrunch, Feb. 16, 2026</a>; <a href="https://hpcwire.com/off-the-wire/chipagents-expands-series-a-funding-to-134m-as-demand-grows-for-agentic-ai-in-semiconductor-design/" target="_blank" rel="noopener">HPCwire on ChipAgents</a>; <a href="https://deepmind.google/discover/blog/how-alphachip-transformed-computer-chip-design" target="_blank" rel="noopener">Google DeepMind, Sep. 26, 2024</a>; <a href="https://arxiv.org/abs/2512.23189" target="_blank" rel="noopener">The Dawn of Agentic EDA (arXiv:2512.23189)</a>.</p>
+    </article>
+
+    <article class="post" data-tags="storage" data-sub="ssd-product" data-date="2026-12-09" id="ssd-product">
+      <header>
+        <h2 class="post-title">SSD products</h2>
+        <p class="post-meta">Last updated Dec. 9, 2026 · <span class="tag">Storage</span></p>
+      </header>
+
+      <p>Finished data-center SSDs by release year: which NAND and controller each drive uses, its interface and form factors, and the published performance. A drive is listed under the year it entered mass production or began shipping.</p>
+
+      <h3>2026: shipping or in mass production</h3>
+      <div class="table-scroll">
+      <table class="spec prod">
+        <thead>
+          <tr><th></th><th>Micron 9650</th><th>Micron 6600 ION</th><th>Samsung PM1763</th></tr>
+        </thead>
+        <tbody>
+          <tr class="group"><th colspan="4">Release</th></tr>
+          <tr><th>Vendor</th><td>Micron</td><td>Micron</td><td>Samsung</td></tr>
+          <tr><th>Date</th><td>Feb. 2026</td><td>May 5, 2026</td><td>Jul. 8, 2026</td></tr>
+          <tr><th>Status</th><td>Mass production</td><td>Shipping</td><td>Mass production (4, 8, 16 TB)</td></tr>
+          <tr><th>Class</th><td>Performance, TLC</td><td>Capacity, QLC</td><td>Performance, TLC</td></tr>
+          <tr class="group"><th colspan="4">Chips</th></tr>
+          <tr><th>NAND</th><td>Micron G9 TLC</td><td>Micron G9 QLC</td><td>Samsung 9th-gen V-NAND, TLC</td></tr>
+          <tr><th>Controller</th><td>Micron, in-house PCIe 6.0 controller</td><td>Pending</td><td>Samsung, in-house, 4 nm</td></tr>
+          <tr class="group"><th colspan="4">Interface and form factor</th></tr>
+          <tr><th>Host interface</th><td><b>PCIe 6.0</b> ×4</td><td>Pending</td><td><b>PCIe 6.0</b> ×4, NVMe 2.1</td></tr>
+          <tr><th>Form factor</th><td>E1.S, E3.S</td><td>U.2, E3.L</td><td>E1.S, E3.S; U.2 at PCIe 5.0</td></tr>
+          <tr><th>Capacity</th><td>Up to 30.72 TB (PRO), 25.6 TB (MAX)</td><td><b>245 TB</b></td><td>4, 8, 16 TB; 30.72 and 61.44 TB listed</td></tr>
+          <tr class="group"><th colspan="4">Performance</th></tr>
+          <tr><th>Sequential read</th><td>28 GB/s</td><td>Pending</td><td>28.4 GB/s</td></tr>
+          <tr><th>Sequential write</th><td>14 GB/s</td><td>Pending</td><td>21.9 GB/s (16 TB)<sup>†</sup></td></tr>
+          <tr><th>Random read</th><td>5.5M IOPS</td><td>Pending</td><td>6.8M IOPS</td></tr>
+          <tr><th>Random write</th><td>900K IOPS</td><td>Pending</td><td>950K IOPS</td></tr>
+          <tr class="group"><th colspan="4">Power and cooling</th></tr>
+          <tr><th>Power</th><td>Figures given at 25 W</td><td>Up to 30 W</td><td>1.8× the efficiency of PM1753</td></tr>
+          <tr><th>Cooling</th><td>Air or liquid; E1.S built for liquid</td><td>Pending</td><td>Direct-to-chip liquid</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <ul class="takeaways">
+        <li><b>PCIe 6.0 reached production.</b> Micron (February) and Samsung (July) both read at about 28 GB/s over four lanes.</li>
+        <li><b>Both PCIe 6.0 drives are built in-house.</b> Each pairs the vendor’s own controller with its own 9th-generation TLC NAND.</li>
+        <li><b>PCIe 6.0 ships in EDSFF only.</b> Micron lists E1.S and E3.S; Samsung’s U.2 version stays at PCIe 5.0.</li>
+        <li><b>The capacity record belongs to QLC.</b> The 245 TB drive ships in U.2 and E3.L, the larger form factors.</li>
+        <li><b>Liquid cooling is part of the product.</b> Both PCIe 6.0 drives are offered for liquid-cooled servers.</li>
+      </ul>
+
+      <h3>2026: announced, sampling</h3>
+      <div class="table-scroll">
+      <table class="spec cmp">
+        <thead>
+          <tr><th></th><th>Kioxia CM10</th><th>Kioxia GP1</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Date</th><td>Jul. 30, 2026</td><td>Aug. 4, 2026</td></tr>
+          <tr><th>Status</th><td>Sampling to select customers</td><td>Evaluation samples by the end of 2026</td></tr>
+          <tr><th>NAND</th><td>BiCS FLASH generation 10, 332 layers, TLC</td><td>XL-FLASH generation 2</td></tr>
+          <tr><th>Controller</th><td>Kioxia, in-house</td><td>Pending</td></tr>
+          <tr><th>Host interface</th><td><b>PCIe 6.0</b>, NVMe 2.1</td><td><b>PCIe 6.0</b>, NVMe 2.2</td></tr>
+          <tr><th>Form factor</th><td>E3.S 7.5 mm; E1.S 9.5 and 15 mm; 2.5-inch 15 mm at PCIe 5.0 with generation 8 NAND</td><td>Pending</td></tr>
+          <tr><th>Capacity</th><td>1.60 to 61.44 TB</td><td>Pending</td></tr>
+          <tr><th>Performance</th><td>Against CM9: sequential read up to 92% higher, random read up to 85% higher; no absolute figures</td><td>Up to 10M random read IOPS at 512-byte access</td></tr>
+          <tr><th>Endurance</th><td>1 or 3 DWPD</td><td>Pending</td></tr>
+          <tr><th>Cooling</th><td>Cold-plate liquid on E3.S and 9.5 mm E1.S; air on all</td><td>Pending</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Change log</h3>
+      <table class="spec">
+        <tbody>
+          <tr><th>Dec. 9, 2026</th><td>Sheet created with the 2026 drives.</td></tr>
+        </tbody>
+      </table>
+
+      <p class="source"><sup>†</sup> StorageReview lists 21,000 MB/s; All About Circuits reports 21,900 MB/s for the 16 TB model.<br>
+      Performance figures are the vendors’ own. “Pending” marks a value not stated in the sources read.<br>
+      Source: Micron 9650, <a href="https://www.storagenewsletter.com/2026/02/19/micron-9650-pcie-gen6-data-center-ssds-in-mass-production/" target="_blank" rel="noopener">StorageNewsletter, Feb. 19, 2026</a>, <a href="https://www.servethehome.com/spotted-at-computex-2026-microns-first-pcie-gen6-data-center-ssd-the-9650/" target="_blank" rel="noopener">ServeTheHome, Jul. 5, 2026</a>, and <a href="https://www.micron.com/products/storage/ssd/data-center-ssd/9650-ssd" target="_blank" rel="noopener">Micron product page</a>; Micron 6600 ION, <a href="https://www.investing.com/news/company-news/micron-begins-shipping-245tb-ssd-for-data-centers-93CH-4659221" target="_blank" rel="noopener">Investing.com, May 5, 2026</a>; Samsung PM1763, <a href="https://www.storagereview.com/news/samsung-pm1763-pcie-gen6-ssd-enters-mass-production-with-28-4-gb-s-reads" target="_blank" rel="noopener">StorageReview, Jul. 8, 2026</a> and <a href="https://www.allaboutcircuits.com/news/samsung-releases-pcie-6.0-ssd-tailored-for-next-gen-ai-infrastructure/" target="_blank" rel="noopener">All About Circuits, Jul. 27, 2026</a>; Kioxia CM10, <a href="https://www.kioxia.com/en-jp/business/news/2026/20260730-1.html" target="_blank" rel="noopener">Kioxia, Jul. 30, 2026</a> and <a href="https://www.storagereview.com/news/kioxia-cm10-is-its-first-pcie-6-0-enterprise-ssd-aimed-at-nvidia-cmx-kv-cache" target="_blank" rel="noopener">StorageReview, Jul. 31, 2026</a>; Kioxia GP1, <a href="https://americas.kioxia.com/en-us/business/news/2026/ssd-20260804-1.html" target="_blank" rel="noopener">Kioxia, Aug. 4, 2026</a>.</p>
     </article>
 
     <article class="post" data-tags="storage" data-sub="ssd-research" data-date="2026-12-03" id="networked-ssd-review">

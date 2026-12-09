@@ -338,6 +338,11 @@ p { margin: 0 0 14px; }
 .spec.gen th { width: 16%; }
 .spec.gen td { width: 14%; }
 .spec.gen thead th { color: var(--text); font-weight: 700; font-size: 0.92rem; padding: 6px 10px; border-bottom: 2px solid var(--text); }
+/* Product sheet: three drives side by side */
+.spec.prod { min-width: 640px; font-size: 0.88rem; }
+.spec.prod th { width: 19%; }
+.spec.prod td { width: 27%; }
+.spec.prod thead th { color: var(--text); font-weight: 700; font-size: 0.95rem; padding: 6px 10px; border-bottom: 2px solid var(--text); }
 .spec.cmp th { width: 24%; }
 .spec.cmp td { width: 38%; }
 .spec.cmp thead th { color: var(--text); font-weight: 700; font-size: 0.95rem; padding: 6px 10px; border-bottom: 2px solid var(--text); }
