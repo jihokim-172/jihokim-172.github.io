@@ -400,3 +400,13 @@ footer {
 .spec.auto4 thead th { color: var(--text); font-weight: 700; border-bottom: 2px solid var(--text); }
 .spec.auto4 tbody td:first-of-type { font-weight: 600; }
 @media (max-width: 640px) { .spec.auto4 { min-width: 560px; font-size: 0.82rem; } }
+
+/* Reading list: area, paper title with link, venue, one-line summary */
+.spec.reading { table-layout: fixed; }
+.spec.reading th, .spec.reading td { width: auto; }
+.spec.reading th:first-child { width: 11%; }
+.spec.reading thead th:nth-child(2) { width: 43%; }
+.spec.reading thead th:nth-child(3) { width: 15%; }
+.spec.reading thead th:nth-child(4) { width: 31%; }
+.spec.reading thead th { color: var(--text); font-weight: 700; border-bottom: 2px solid var(--text); }
+@media (max-width: 640px) { .spec.reading { min-width: 620px; font-size: 0.82rem; } }
