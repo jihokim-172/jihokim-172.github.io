@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Computer Architecture — Jiho Kim’s something new</title>
   <meta name="description" content="Notes, analyses, and materials on computer architecture by Jiho Kim.">
-  <link rel="stylesheet" href="style.css?v=26">
+  <link rel="stylesheet" href="style.css?v=27">
 </head>
 <body>
   <header class="site-header">
@@ -843,6 +843,138 @@
       <p class="source"><sup>†</sup> Derived from the listed figures.<br>
       Figures are the vendors’ own. “Pending” marks a value not stated in the sources read.<br>
       Source: Tomahawk 6, <a href="https://investors.broadcom.com/news-releases/news-release-details/broadcom-now-shipping-worlds-first-1024-tbps-switch-production" target="_blank" rel="noopener">Broadcom, Mar. 12, 2026</a>; Silicon One G300 and Cisco systems, <a href="https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m02/cisco-announces-new-silicon-one-g300.html" target="_blank" rel="noopener">Cisco, Feb. 10, 2026</a>; Spectrum-6, <a href="https://www.techtimes.com/articles/324160/20260812/nvidia-ships-co-packaged-optics-switch-ecosystem-testing-gap-widens.htm" target="_blank" rel="noopener">TechTimes, Aug. 12, 2026</a>; Arista 7060XE7, <a href="https://www.sdxcentral.com/news/arista-networks-joins-the-16t-race-with-ai-centric-switch-platform/" target="_blank" rel="noopener">SDxCentral, Jun. 9, 2026</a>; ConnectX-9, <a href="https://docs.nvidia.com/networking/display/connectx9supernic/introduction" target="_blank" rel="noopener">NVIDIA ConnectX-9 user manual</a>; BlueField-4, <a href="https://blogs.nvidia.com/blog/bluefield-4-ai-factory/" target="_blank" rel="noopener">NVIDIA blog</a> and <a href="https://www.servethehome.com/nvidia-bluefield-4-with-64-arm-cores-and-800g-networking-announced-for-2026/" target="_blank" rel="noopener">ServeTheHome, Oct. 28, 2025</a>; Vulcano, <a href="https://www.servethehome.com/amd-vulcano-800g-nic-coming-as-amd-outlines-its-ualink-and-uec-scale-plans/" target="_blank" rel="noopener">ServeTheHome</a>.</p>
+    </article>
+
+    <article class="post" data-tags="interconnect" data-sub="real-system" data-date="2026-12-10" id="cloud-networks">
+      <header>
+        <h2 class="post-title">Cloud data-center networks disclosed in 2026</h2>
+        <p class="post-meta">Last updated Dec. 10, 2026 · <span class="tag">Interconnect</span></p>
+      </header>
+
+      <p>Network designs that large cloud operators described publicly in 2026 for their AI clusters: the topology, the link from each accelerator, the switches, and the transport.</p>
+
+      <h3>Two tiers and eight planes</h3>
+      <figure class="fig">
+<svg class="chart" viewBox="0 0 640 300" role="img" aria-label="Left: a three-tier Clos with one 800G link from each GPU. Right: a two-tier fabric with eight planes, where each GPU has eight 100G links, one to each plane.">
+<text class="ptitle" x="8" y="16">Three tiers, one plane vs. two tiers, eight planes</text>
+<rect class="m" x="40.0" y="52.0" width="56.0" height="22.0" rx="3"/>
+<rect class="m" x="110.0" y="52.0" width="56.0" height="22.0" rx="3"/>
+<rect class="m" x="180.0" y="52.0" width="56.0" height="22.0" rx="3"/>
+<rect class="m" x="40.0" y="112.0" width="56.0" height="22.0" rx="3"/>
+<rect class="m" x="110.0" y="112.0" width="56.0" height="22.0" rx="3"/>
+<rect class="m" x="180.0" y="112.0" width="56.0" height="22.0" rx="3"/>
+<rect class="m" x="40.0" y="172.0" width="56.0" height="22.0" rx="3"/>
+<rect class="m" x="110.0" y="172.0" width="56.0" height="22.0" rx="3"/>
+<rect class="m" x="180.0" y="172.0" width="56.0" height="22.0" rx="3"/>
+<line class="grid" x1="68" y1="74" x2="68" y2="112"/>
+<line class="grid" x1="68" y1="134" x2="68" y2="172"/>
+<line class="grid" x1="68" y1="74" x2="138" y2="112"/>
+<line class="grid" x1="68" y1="134" x2="138" y2="172"/>
+<line class="grid" x1="68" y1="74" x2="208" y2="112"/>
+<line class="grid" x1="68" y1="134" x2="208" y2="172"/>
+<line class="grid" x1="138" y1="74" x2="68" y2="112"/>
+<line class="grid" x1="138" y1="134" x2="68" y2="172"/>
+<line class="grid" x1="138" y1="74" x2="138" y2="112"/>
+<line class="grid" x1="138" y1="134" x2="138" y2="172"/>
+<line class="grid" x1="138" y1="74" x2="208" y2="112"/>
+<line class="grid" x1="138" y1="134" x2="208" y2="172"/>
+<line class="grid" x1="208" y1="74" x2="68" y2="112"/>
+<line class="grid" x1="208" y1="134" x2="68" y2="172"/>
+<line class="grid" x1="208" y1="74" x2="138" y2="112"/>
+<line class="grid" x1="208" y1="134" x2="138" y2="172"/>
+<line class="grid" x1="208" y1="74" x2="208" y2="112"/>
+<line class="grid" x1="208" y1="134" x2="208" y2="172"/>
+<rect class="m" x="110.0" y="236.0" width="56.0" height="24.0" rx="3"/>
+<text x="138.0" y="252.0" text-anchor="middle">GPU</text>
+<line class="ln bw" x1="138" y1="236" x2="138" y2="194"/>
+<text x="146" y="220">1 × 800G</text>
+<text x="252" y="67">tier 3</text>
+<text x="252" y="127">tier 2</text>
+<text x="252" y="187">tier 1</text>
+<text class="val" x="138" y="286" text-anchor="middle">3-tier Clos, single plane</text>
+<rect class="m" x="340.0" y="82.0" width="26.0" height="22.0" rx="3"/>
+<rect class="m" x="374.0" y="82.0" width="26.0" height="22.0" rx="3"/>
+<rect class="m" x="408.0" y="82.0" width="26.0" height="22.0" rx="3"/>
+<rect class="m" x="442.0" y="82.0" width="26.0" height="22.0" rx="3"/>
+<rect class="m" x="476.0" y="82.0" width="26.0" height="22.0" rx="3"/>
+<rect class="m" x="510.0" y="82.0" width="26.0" height="22.0" rx="3"/>
+<rect class="m" x="544.0" y="82.0" width="26.0" height="22.0" rx="3"/>
+<rect class="m" x="578.0" y="82.0" width="26.0" height="22.0" rx="3"/>
+<rect class="m" x="340.0" y="172.0" width="26.0" height="22.0" rx="3"/>
+<rect class="m" x="374.0" y="172.0" width="26.0" height="22.0" rx="3"/>
+<rect class="m" x="408.0" y="172.0" width="26.0" height="22.0" rx="3"/>
+<rect class="m" x="442.0" y="172.0" width="26.0" height="22.0" rx="3"/>
+<rect class="m" x="476.0" y="172.0" width="26.0" height="22.0" rx="3"/>
+<rect class="m" x="510.0" y="172.0" width="26.0" height="22.0" rx="3"/>
+<rect class="m" x="544.0" y="172.0" width="26.0" height="22.0" rx="3"/>
+<rect class="m" x="578.0" y="172.0" width="26.0" height="22.0" rx="3"/>
+<line class="grid" x1="353" y1="104" x2="353" y2="172"/>
+<line class="ln" x1="441" y1="236" x2="353" y2="194"/>
+<line class="grid" x1="387" y1="104" x2="387" y2="172"/>
+<line class="ln" x1="446" y1="236" x2="387" y2="194"/>
+<line class="grid" x1="421" y1="104" x2="421" y2="172"/>
+<line class="ln" x1="451" y1="236" x2="421" y2="194"/>
+<line class="grid" x1="455" y1="104" x2="455" y2="172"/>
+<line class="ln" x1="456" y1="236" x2="455" y2="194"/>
+<line class="grid" x1="489" y1="104" x2="489" y2="172"/>
+<line class="ln" x1="461" y1="236" x2="489" y2="194"/>
+<line class="grid" x1="523" y1="104" x2="523" y2="172"/>
+<line class="ln" x1="466" y1="236" x2="523" y2="194"/>
+<line class="grid" x1="557" y1="104" x2="557" y2="172"/>
+<line class="ln" x1="471" y1="236" x2="557" y2="194"/>
+<line class="grid" x1="591" y1="104" x2="591" y2="172"/>
+<line class="ln" x1="476" y1="236" x2="591" y2="194"/>
+<rect class="m" x="431.0" y="236.0" width="56.0" height="24.0" rx="3"/>
+<text x="459.0" y="252.0" text-anchor="middle">GPU</text>
+<text x="616" y="97">tier 2</text>
+<text x="616" y="187">tier 1</text>
+<text x="472" y="72" text-anchor="middle">plane 1 … plane 8</text>
+<text x="516" y="225">8 × 100G</text>
+<text class="val" x="472" y="286" text-anchor="middle">2-tier fabric, 8 planes</text>
+</svg>
+        <figcaption>Meta and Microsoft both describe the same change. An 800G NIC is split into eight 100G links, each to a different plane, and each plane is a two-tier network. The drawing is schematic; switch counts are not to scale.</figcaption>
+      </figure>
+
+      <h3>Designs by operator</h3>
+      <div class="table-scroll">
+      <table class="spec quad">
+        <thead>
+          <tr><th></th><th>Meta</th><th>Microsoft</th><th>Google</th><th>Huawei</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Disclosed</th><td>Oct. 12, 2026, OCP Global Summit</td><td>May 6, 2026, engineering blog</td><td>Apr. 22, 2026, Cloud Next</td><td>Mar. 2, 2026, MWC Barcelona</td></tr>
+          <tr><th>Name</th><td>Flattened Planar Fabric (FPF)</td><td>Fairwater scale-out network</td><td>Virgo</td><td>Atlas 950 SuperPoD, UnifiedBus</td></tr>
+          <tr><th>Scale</th><td>Prometheus about 1 GW in 2026; Hyperion toward 5 GW</td><td>100K+ GPUs; benchmark run on 42,020 GPUs</td><td>Up to 134,000 TPU 8t chips in one network</td><td>64 NPUs per cabinet, up to 8,192 NPUs</td></tr>
+          <tr><th>Topology</th><td><b>2-tier Clos, 8 planes</b>; replaces a 3-tier Clos</td><td><b>2-tier, multi-plane</b>; compared with a 3-tier Clos at 800G per port</td><td>Scale-out fabric separate from the Jupiter front-end network</td><td>Pending</td></tr>
+          <tr><th>Host links</th><td>8 × 100G, one to each plane</td><td>800G NIC split into 8 × 100G</td><td>Pending</td><td>Pending</td></tr>
+          <tr><th>Switches</th><td>IceCube: 102.4T, 128 × 800G, liquid-cooled; Tomahawk 6 or Spectrum-6</td><td>High-radix; example built from 512-port 100 GbE switches</td><td>Pending</td><td>Pending</td></tr>
+          <tr><th>Transport</th><td>MetaRoCE, open-source RDMA; FBOSS network OS</td><td>MRC: extends RoCE, no PFC, packet trimming; static SRv6</td><td>RDMA between accelerators; TPU Direct RDMA</td><td>UnifiedBus</td></tr>
+          <tr><th>Scale-up, in the rack</th><td>Tahan Ethernet switch on Tomahawk 5; 6.4 Tb/s per accelerator</td><td>Pending</td><td>Separate scale-up domain inside the pod</td><td>UnifiedBus joins the NPUs as one system</td></tr>
+          <tr><th>Between buildings</th><td>BAG super-spine, petabit scale, links of tens of kilometers</td><td>Pending</td><td>Pending</td><td>Pending</td></tr>
+          <tr><th>Bandwidth</th><td>Pending</td><td>Up to 92% of theoretical peak in a 42,020-GPU test</td><td>47 Pb/s non-blocking bisection</td><td>Pending</td></tr>
+          <tr><th>Status</th><td>Running in Meta’s infrastructure</td><td>Deployed in Fairwater</td><td>Pending</td><td>Unveiled</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <ul class="takeaways">
+        <li><b>Two operators arrived at the same shape.</b> Meta and Microsoft each replaced a 3-tier Clos with a 2-tier, 8-plane fabric fed by 8 × 100G links per accelerator.</li>
+        <li><b>The stated gain is fewer tiers.</b> Microsoft reports that two tiers reach more than 100K GPUs and use less power than three- or four-layer single-plane designs.</li>
+        <li><b>Each operator ships its own RDMA transport.</b> Meta has MetaRoCE; Microsoft has MRC, which drops PFC and sprays packets across paths.</li>
+        <li><b>The network is now described in three layers.</b> Scale-up inside the rack, scale-out across the cluster, and scale-across between buildings each get separate hardware.</li>
+        <li><b>Google’s figure works out to about 350 Gb/s of bisection bandwidth per chip.</b> 47 Pb/s across 134,000 chips.<sup>†</sup></li>
+      </ul>
+
+      <h3>Change log</h3>
+      <table class="spec">
+        <tbody>
+          <tr><th>Dec. 10, 2026</th><td>Sheet created with four 2026 disclosures.</td></tr>
+        </tbody>
+      </table>
+
+      <p class="source"><sup>†</sup> Derived from the listed figures.<br>
+      Figures are the operators’ own. “Pending” marks a value not stated in the sources read. The Google figures are taken from press coverage of the announcement.<br>
+      Source: Meta, <a href="https://engineering.fb.com/2026/10/12/open-source/ocp-summit-2026-powering-ai-with-open-innovations-in-scale-up-scale-out-and-scale-across-networks/" target="_blank" rel="noopener">Engineering at Meta, Oct. 12, 2026</a>; Microsoft, <a href="https://techcommunity.microsoft.com/blog/azurehighperformancecomputingblog/building-resilient-networks-for-ai-supercomputers/4516919" target="_blank" rel="noopener">Microsoft Azure HPC blog, May 6, 2026</a>; Google, <a href="https://www.hpcwire.com/2026/04/22/google-bolsters-ai-hypercomputer-with-new-tpu-chips-virgo-interconnect-speedier-lustre/" target="_blank" rel="noopener">HPCwire, Apr. 22, 2026</a>; Huawei, <a href="https://www.huawei.com/en/news/2026/3/mwc-superpod-ai" target="_blank" rel="noopener">Huawei, Mar. 2, 2026</a>.</p>
     </article>
 
     <article class="post" data-tags="supercomputer" data-sub="top500 korea" data-date="2026-11-28">
