@@ -174,5 +174,34 @@
     "title": "AssertLLM-Agent paper reports an agentic formal verification flow reaching a 100% FPV pass rate across 20 RTL designs",
     "url": "https://arxiv.org/abs/2612.12814",
     "source": "arXiv"
+  },
+  {
+    "date": "2026-12-10",
+    "topic": "Interconnect",
+    "title": "Panmnesia and One Stop Systems will co-develop a CXL switch tray that pools DDR memory across servers, built on Panmnesia's PanSwitch ASIC",
+    "url": "https://www.theregister.com/systems/2026/12/10/panmnesia-taps-one-stop-systems-to-offer-relief-from-rampocalypse-with-network-attached-memory/5315726",
+    "source": "The Register",
+    "note": [
+      "About: CXL switch silicon, IP and memory-pooling systems — Daejeon, South Korea, founded 2022, KAIST spin-off",
+      "PanSwitch: 256 lanes, PCIe 6.4 and CXL 3.2"
+    ]
+  },
+  {
+    "date": "2026-12-10",
+    "topic": "HW Auto",
+    "title": "Synopsys launches Sentaurus II, a TCAD platform adding agentic workflows, physics-AI surrogate models and GPU acceleration",
+    "url": "https://www.prnewswire.com/news-releases/synopsys-announces-next-generation-tcad-platform-to-advance-semiconductor-rd-and-manufacturing-302963412.html",
+    "source": "Synopsys",
+    "note": [
+      "Up to 100x larger design spaces and up to 10x faster time to results vs. Synopsys TCAD without Sentaurus II (vendor figures)",
+      "Early access now; first capabilities generally available in early 2027"
+    ]
+  },
+  {
+    "date": "2026-12-10",
+    "topic": "HW Auto",
+    "title": "TU/e researchers use AI agents on a 32-GPU supercomputer to design and verify a RISC-V neuromorphic chip",
+    "url": "https://techxplore.com/news/2026-12-ai-agents-supercomputer-generation-chips.html",
+    "source": "Tech Xplore (TU/e)"
   }
 ]
