@@ -203,5 +203,24 @@
     "title": "TU/e researchers use AI agents on a 32-GPU supercomputer to design and verify a RISC-V neuromorphic chip",
     "url": "https://techxplore.com/news/2026-12-ai-agents-supercomputer-generation-chips.html",
     "source": "Tech Xplore (TU/e)"
+  },
+  {
+    "date": "2026-12-11",
+    "topic": "Interconnect",
+    "title": "IEEE Standards Association approves 802.3dj, defining 1.6 Tb/s Ethernet over eight 200 Gb/s lanes",
+    "url": "https://www.theregister.com/networks/2026/12/11/newly-approved-p8023dj-standard-spins-ethernet-to-16-terabits-per-second/5316002",
+    "source": "The Register"
+  },
+  {
+    "date": "2026-12-10",
+    "topic": "Memory",
+    "title": "Micron ships qualified samples of automotive-grade LPDDR6 on its 1-gamma node, citing about 80% more bandwidth than LPDDR5X",
+    "url": "https://investors.micron.com/news/press-release/2026/Micron-First-to-Ship-Automotive-Grade-LPDDR6-Accelerating-AI-at-the-Intelligent-Edge/default.aspx",
+    "source": "Micron",
+    "note": [
+      "LPDDR6 at 12.8 Gb/s per pin, 1γ (1-gamma) node; x24 channel architecture",
+      "About 2.05 TB/s usable bandwidth for 15 LPDDR6 packages vs about 1.15 TB/s for 15 LPDDR5X packages at 9.6 Gb/s/pin (company figures)",
+      "Samples to select ecosystem partners for ADAS, robotaxi and in-vehicle AI platforms"
+    ]
   }
 ]
