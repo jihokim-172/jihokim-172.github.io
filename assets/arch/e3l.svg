@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 150" role="img" aria-label="e3l illustration">
+<defs><linearGradient id="tp" x1="0" y1="1" x2="0.3" y2="0"><stop offset="0" stop-color="#c4c9cf"/><stop offset="1" stop-color="#eef0f2"/></linearGradient><linearGradient id="fr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9afb6"/><stop offset="1" stop-color="#868c93"/></linearGradient><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c766"/><stop offset="1" stop-color="#b08a2e"/></linearGradient><radialGradient id="sh" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000" stop-opacity="0.18"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="240.2" cy="91.7" rx="226.2" ry="50.3" fill="url(#sh)"/>
+<polygon points="365.3,106.0 456.5,29.4 456.5,47.4 365.3,124.0" fill="#7d838a" stroke="#5b6168" stroke-width="0.8" stroke-linejoin="round" />
+<polygon points="24.0,106.0 365.3,106.0 365.3,124.0 24.0,124.0" fill="url(#fr)" stroke="#5b6168" stroke-width="0.8" stroke-linejoin="round" />
+<polygon points="400.9,85.1 412.9,85.1 432.9,68.3 420.9,68.3" fill="#2f6b3a" stroke="#5b6168" stroke-width="0.8" stroke-linejoin="round" />
+<line x1="403.1" y1="84.5" x2="413.1" y2="84.5" stroke="url(#gd)" stroke-width="1.6"/>
+<line x1="404.7" y1="83.2" x2="414.7" y2="83.2" stroke="url(#gd)" stroke-width="1.6"/>
+<line x1="406.2" y1="81.9" x2="416.2" y2="81.9" stroke="url(#gd)" stroke-width="1.6"/>
+<line x1="407.8" y1="80.6" x2="417.8" y2="80.6" stroke="url(#gd)" stroke-width="1.6"/>
+<line x1="409.3" y1="79.3" x2="419.3" y2="79.3" stroke="url(#gd)" stroke-width="1.6"/>
+<line x1="410.8" y1="78.0" x2="420.8" y2="78.0" stroke="url(#gd)" stroke-width="1.6"/>
+<line x1="412.4" y1="76.7" x2="422.4" y2="76.7" stroke="url(#gd)" stroke-width="1.6"/>
+<line x1="413.9" y1="75.4" x2="423.9" y2="75.4" stroke="url(#gd)" stroke-width="1.6"/>
+<line x1="415.5" y1="74.1" x2="425.5" y2="74.1" stroke="url(#gd)" stroke-width="1.6"/>
+<line x1="417.0" y1="72.8" x2="427.0" y2="72.8" stroke="url(#gd)" stroke-width="1.6"/>
+<line x1="418.5" y1="71.5" x2="428.5" y2="71.5" stroke="url(#gd)" stroke-width="1.6"/>
+<line x1="420.1" y1="70.2" x2="430.1" y2="70.2" stroke="url(#gd)" stroke-width="1.6"/>
+<line x1="421.6" y1="68.9" x2="431.6" y2="68.9" stroke="url(#gd)" stroke-width="1.6"/>
+<polygon points="24.0,106.0 365.3,106.0 456.5,29.4 115.2,29.4" fill="url(#tp)" stroke="#5b6168" stroke-width="0.8" stroke-linejoin="round" />
+<polygon points="115.5,92.2 306.6,92.2 365.0,43.2 173.9,43.2" fill="#ffffff" stroke="#5b6168" stroke-width="0.8" stroke-linejoin="round" stroke-opacity="0.4"/>
+<g transform="translate(240.2,67.7) matrix(1,0,-0.71,0.6,0,0)"><text x="0" y="-2" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#22272c">E3.L</text><text x="0" y="10" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="7.5" fill="#555">PCIe NVMe SSD</text></g>
+<circle cx="55.4" cy="96.8" r="2.2" fill="#9aa0a6" stroke="#6b7177" stroke-width="0.6"/>
+<circle cx="355.7" cy="96.8" r="2.2" fill="#9aa0a6" stroke="#6b7177" stroke-width="0.6"/>
+<circle cx="124.7" cy="38.6" r="2.2" fill="#9aa0a6" stroke="#6b7177" stroke-width="0.6"/>
+<circle cx="425.1" cy="38.6" r="2.2" fill="#9aa0a6" stroke="#6b7177" stroke-width="0.6"/>
+<polygon points="24.0,106.0 46.0,106.0 137.2,29.4 115.2,29.4" fill="#3d4349" stroke="#5b6168" stroke-width="0.8" stroke-linejoin="round" />
+<polygon points="24.0,106.0 46.0,106.0 46.0,124.0 24.0,124.0" fill="#2b3035" stroke="#5b6168" stroke-width="0.8" stroke-linejoin="round" />
+<polygon points="55.4,83.0 69.4,83.0 105.8,52.4 91.8,52.4" fill="#5a6168" stroke="#5b6168" stroke-width="0.8" stroke-linejoin="round" />
+<circle cx="30.0" cy="115.0" r="1.8" fill="#3fd1b0"/>
+<text x="24.0" y="142" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#6a7077">front: latch, LED</text>
+<text x="468.5" y="142" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#6a7077">edge connector →</text>
+</svg>
