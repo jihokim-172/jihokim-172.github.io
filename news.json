@@ -222,5 +222,12 @@
       "About 2.05 TB/s usable bandwidth for 15 LPDDR6 packages vs about 1.15 TB/s for 15 LPDDR5X packages at 9.6 Gb/s/pin (company figures)",
       "Samples to select ecosystem partners for ADAS, robotaxi and in-vehicle AI platforms"
     ]
+  },
+  {
+    "date": "2026-12-12",
+    "topic": "Conference",
+    "title": "IEDM 2026 opens in San Francisco (Dec 12–16), with plenary talks from Intel Foundry, SK hynix and STMicroelectronics",
+    "url": "https://ieee-iedm.org/",
+    "source": "IEEE IEDM"
   }
 ]
