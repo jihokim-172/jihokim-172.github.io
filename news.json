@@ -229,5 +229,17 @@
     "title": "IEDM 2026 opens in San Francisco (Dec 12–16), with plenary talks from Intel Foundry, SK hynix and STMicroelectronics",
     "url": "https://ieee-iedm.org/",
     "source": "IEEE IEDM"
+  },
+  {
+    "date": "2026-12-15",
+    "topic": "Storage",
+    "title": "Solidigm will present a 2.5 Tb, 240-layer, 5-bit-per-cell (PLC) 3D NAND die at ISSCC 2027 at 31 Gb/mm² bit density",
+    "url": "https://www.blocksandfiles.com/flash/2026/12/15/solidigm-presenting-penta-level-cell-flash-at-2027-isscc-conference/5316635",
+    "source": "Blocks & Files",
+    "note": [
+      "2.5 Tb die, 240-layer floating-gate 3D NAND",
+      "5 bits per cell (32 voltage states), 31 Gb/mm² bit density",
+      "ISSCC 2027, San Francisco, February 2027"
+    ]
   }
 ]
