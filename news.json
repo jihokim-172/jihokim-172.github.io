@@ -241,5 +241,31 @@
       "5 bits per cell (32 voltage states), 31 Gb/mm² bit density",
       "ISSCC 2027, San Francisco, February 2027"
     ]
+  },
+  {
+    "date": "2026-12-16",
+    "topic": "Memory",
+    "title": "Apple commits about $8.5 billion to buy LPDDR5X for its in-house 5G modems from Micron's Manassas, Virginia fab, starting in 2028",
+    "url": "https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/",
+    "source": "Apple Newsroom"
+  },
+  {
+    "date": "2026-12-16",
+    "topic": "Memory",
+    "title": "At IEDM 2026, SK hynix presented a capacitorless 4F² DRAM cell and Samsung a monolithic 3D DRAM with 16 stacked cell layers",
+    "url": "https://www.trendforce.com/news/2026/12/16/news-iedm-2026-highlights-samsungs-16-layer-3d-dram-sk-hynixs-capacitorless-4f%c2%b2-dram-and-tsmcs-a14/",
+    "source": "TrendForce"
+  },
+  {
+    "date": "2026-12-16",
+    "topic": "Storage",
+    "title": "Kioxia introduces the EG8, a DRAM-less PCIe 5.0 client SSD on BiCS8 QLC flash, with PC shipments expected in Q1 2027",
+    "url": "https://www.kioxia.com/en-jp/business/news/2026/20261216-1.html",
+    "source": "Kioxia",
+    "note": [
+      "512GB / 1TB / 2TB, M.2 2230, 2242 and 2280, PCIe 5.0 x4, NVMe 2.0d, HMB",
+      "Up to 10.3 GB/s sequential read and 10 GB/s sequential write (2TB)",
+      "Up to 1.45M random read and 1.33M random write IOPS (2TB)"
+    ]
   }
 ]
