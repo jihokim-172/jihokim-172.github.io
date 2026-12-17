@@ -267,5 +267,12 @@
       "Up to 10.3 GB/s sequential read and 10 GB/s sequential write (2TB)",
       "Up to 1.45M random read and 1.33M random write IOPS (2TB)"
     ]
+  },
+  {
+    "date": "2026-12-17",
+    "topic": "Memory",
+    "title": "Micron will invest $25 billion in Marcy, New York, for its first U.S. advanced packaging site for HBM, with HBM production starting in 2031",
+    "url": "https://finance.yahoo.com/technology/articles/micron-invest-25-billion-marcy-142000465.html",
+    "source": "Micron (GlobeNewswire)"
   }
 ]
