@@ -274,5 +274,17 @@
     "title": "Micron will invest $25 billion in Marcy, New York, for its first U.S. advanced packaging site for HBM, with HBM production starting in 2031",
     "url": "https://finance.yahoo.com/technology/articles/micron-invest-25-billion-marcy-142000465.html",
     "source": "Micron (GlobeNewswire)"
+  },
+  {
+    "date": "2026-12-17",
+    "topic": "Memory",
+    "title": "Micron announces its first custom HBM5 program with an unnamed large customer, and says HBM4E is sampling to multiple customers",
+    "url": "https://stockanalysis.com/stocks/mu/transcripts/832670-q1-2027/",
+    "source": "Micron earnings call (transcript)",
+    "note": [
+      "Custom HBM5 pairs Micron and customer-specific IP on an advanced logic base die",
+      "HBM supply for calendar 2027 is sold out, with pricing and volumes finalized",
+      "NVHBM, a custom HBM4E with NVIDIA, is in development"
+    ]
   }
 ]
