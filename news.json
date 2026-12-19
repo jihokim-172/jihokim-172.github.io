@@ -286,5 +286,23 @@
       "HBM supply for calendar 2027 is sold out, with pricing and volumes finalized",
       "NVHBM, a custom HBM4E with NVIDIA, is in development"
     ]
+  },
+  {
+    "date": "2026-12-18",
+    "topic": "Supercomputer",
+    "title": "Oak Ridge formally launches Lux, the first dedicated AI supercomputer for the DOE's Genesis Mission",
+    "url": "https://newsroom.amd.com/news/powered-by-amd-the-lux-supercomputer-accelerates-us-science-and-sovereign-ai/",
+    "source": "AMD",
+    "note": [
+      "AMD EPYC CPUs, Instinct MI355X GPUs and Pensando networking, ROCm software stack",
+      "No. 14 on the November 2026 TOP500 list"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "topic": "Storage",
+    "title": "Toshiba agrees to hand its Philippine SSD manufacturing business to Kioxia, with completion set for November 2027",
+    "url": "https://www.global.toshiba/ww/news/corporate/2026/12/news-20261218-01.html",
+    "source": "Toshiba"
   }
 ]
