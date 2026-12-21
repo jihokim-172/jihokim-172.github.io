@@ -304,5 +304,27 @@
     "title": "Toshiba agrees to hand its Philippine SSD manufacturing business to Kioxia, with completion set for November 2027",
     "url": "https://www.global.toshiba/ww/news/corporate/2026/12/news-20261218-01.html",
     "source": "Toshiba"
+  },
+  {
+    "date": "2026-12-21",
+    "topic": "HW Auto",
+    "title": "OpenAI launches Voyager, an invite-only early-access program starting with GPT-Ada, with AMD as the named chip-design partner",
+    "url": "https://openai.com/index/voyager/",
+    "source": "OpenAI",
+    "note": [
+      "90% of GPT-Ada's 64-bit RISC-V core designs met all criteria and beat the out-of-order reference core on held-out workloads",
+      "Passing designs averaged 5.0x estimated throughput of the reference core; GDPx score 37.1 vs 15.6 for Claude Fable 5.2 (different reasoning modes)"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "topic": "Storage",
+    "title": "NetApp adds the EF80L, a 2U all-flash array that runs the Lustre file system on its own controllers, to the EF-Series",
+    "url": "https://www.storagereview.com/news/netapp-ef80l-embedded-lustre-santricity-12-15",
+    "source": "StorageReview",
+    "note": [
+      "2U, 24 NVMe U.2 bays, dual controllers with 256GB DDR5 each",
+      "Eight 200Gb client ports (about 200GB/s line rate); 66.82TB to 276.44TB usable with TLC drives"
+    ]
   }
 ]
