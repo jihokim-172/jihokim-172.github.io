@@ -326,5 +326,16 @@
       "2U, 24 NVMe U.2 bays, dual controllers with 256GB DDR5 each",
       "Eight 200Gb client ports (about 200GB/s line rate); 66.82TB to 276.44TB usable with TLC drives"
     ]
+  },
+  {
+    "date": "2026-12-22",
+    "topic": "Processor",
+    "title": "AMD says its EPYC 9006 SP8 server CPUs, 22 models from 8 to 128 cores, are in production, with partner servers due in the first half of 2027",
+    "url": "https://www.storagereview.com/news/amd-epyc-9006-sp8-production-50-percent-performance-per-server-dollar",
+    "source": "StorageReview",
+    "note": [
+      "8 to 128 cores, 130 W to 400 W default power, eight DDR5 channels (RDIMM up to 8,000 MT/s, MRDIMM up to 12,800 MT/s)",
+      "128 PCIe Gen 6 lanes in 1P, up to 192 in 2P"
+    ]
   }
 ]
