@@ -337,5 +337,17 @@
       "8 to 128 cores, 130 W to 400 W default power, eight DDR5 channels (RDIMM up to 8,000 MT/s, MRDIMM up to 12,800 MT/s)",
       "128 PCIe Gen 6 lanes in 1P, up to 192 in 2P"
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "topic": "Memory",
+    "title": "SK hynix says it has finished developing HBM4E and begun mass production, starting with an 8-high, 32GB stack",
+    "url": "https://news.skhynix.com/en/mass-production-hbm4e/",
+    "source": "SK hynix",
+    "note": [
+      "8-high stack of 32Gb dies, 32GB per cube, over 16Gbps per pin",
+      "1c DRAM dies on a 12nm base die, Advanced MR-MUF packaging",
+      "Power efficiency more than 20% better than HBM4, per the company"
+    ]
   }
 ]
