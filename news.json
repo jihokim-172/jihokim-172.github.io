@@ -349,5 +349,16 @@
       "1c DRAM dies on a 12nm base die, Advanced MR-MUF packaging",
       "Power efficiency more than 20% better than HBM4, per the company"
     ]
+  },
+  {
+    "date": "2026-12-29",
+    "topic": "Interconnect",
+    "title": "Taiwan's economics ministry shows a 3.2 Tbps silicon photonics module developed with 20 local firms",
+    "url": "https://www.taipeitimes.com/News/front/archives/2026/12/29/2003870250",
+    "source": "Taipei Times",
+    "note": [
+      "3.2 Tbps silicon photonics module, up from 1.6 Tbps shown last year",
+      "Roadmap: 12.8 Tbps modules developed by 2029"
+    ]
   }
 ]
