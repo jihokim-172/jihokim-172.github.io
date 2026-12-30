@@ -372,5 +372,27 @@
       "SGX6000H server carries 16 S6000 GPUs",
       "KUAE 3.0 cluster design: up to 100,000 GPUs and 240 EFLOPS, not yet commercially validated"
     ]
+  },
+  {
+    "date": "2026-12-30",
+    "topic": "Memory",
+    "title": "Innosilicon shows a processor with DRAM stacked on its logic die, claiming up to 32 TB/s of memory bandwidth",
+    "url": "https://www.tomshardware.com/pc-components/dram/chinas-innosilicon-demos-shipping-dram-on-logic-chip-with-32-tb-s-of-bandwidth-matches-16-stacks-of-hbm4-mystery-client-and-application-kept-under-wraps",
+    "source": "Tom's Hardware",
+    "note": [
+      "DRAM-on-logic processor with up to 32 TB/s memory bandwidth (company figure), shown at TSMC's OIP Ecosystem Workshop in Munich",
+      "Company calls it an actual product; function and customer not disclosed"
+    ]
+  },
+  {
+    "date": "2026-12-29",
+    "topic": "HW Auto",
+    "title": "Paper reports AI coding agents led a 28 nm attention accelerator from specification to tape-out in three days, under two designers",
+    "url": "https://arxiv.org/abs/2612.43926",
+    "source": "arXiv",
+    "note": [
+      "28 nm CMOS, 0.31 mm2 core, up to 390 MHz at 0.95 V; computes one complete INT8 attention head",
+      "Measured outputs match the reference model on all 458,752 values"
+    ]
   }
 ]
