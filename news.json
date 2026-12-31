@@ -394,5 +394,23 @@
       "28 nm CMOS, 0.31 mm2 core, up to 390 MHz at 0.95 V; computes one complete INT8 attention head",
       "Measured outputs match the reference model on all 458,752 values"
     ]
+  },
+  {
+    "date": "2026-12-31",
+    "topic": "Memory",
+    "title": "SK hynix files a plan to buy about 9.31 trillion won of ASML DUV lithography scanners, with final delivery due by the end of 2028",
+    "url": "https://en.etnews.com/20261231200005",
+    "source": "ETNews"
+  },
+  {
+    "date": "2026-12-30",
+    "topic": "Interconnect",
+    "title": "D-Link launches data center switches from 25G to 800G, led by a 32-port 800G model, plus seven optical transceivers",
+    "url": "https://www.prnewswire.com/news-releases/d-link-launches-data-center-switches-and-optical-transceivers-for-ai-and-cloud-networks-302976319.html",
+    "source": "D-Link",
+    "note": [
+      "DTS-5800-32S: 32 x 800G OSFP ports in a 1RU chassis, with RoCEv2 for lossless RDMA",
+      "Also 32-port 400G, 32-port 100G and 48 x 25G plus 8 x 100G models"
+    ]
   }
 ]
