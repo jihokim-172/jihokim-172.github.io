@@ -412,5 +412,12 @@
       "DTS-5800-32S: 32 x 800G OSFP ports in a 1RU chassis, with RoCEv2 for lossless RDMA",
       "Also 32-port 400G, 32-port 100G and 48 x 25G plus 8 x 100G models"
     ]
+  },
+  {
+    "date": "2027-01-01",
+    "topic": "Memory",
+    "title": "PC DDR4 8Gb DRAM contract price held at $28 in December, ending a months-long rise, DRAMeXchange data show",
+    "url": "https://www.thelec.kr/news/articleView.html?idxno=67648",
+    "source": "The Elec"
   }
 ]
